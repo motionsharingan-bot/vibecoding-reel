@@ -733,6 +733,36 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 .pop { animation: popin .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
 @keyframes popin { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } }
 
+
+/* ===== острів зі справжніми знімками ===== */
+.isl { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 56px; }
+.isl-shot { position: relative; display: grid; justify-items: center; }
+.isl-frame { position: relative; width: 100%; max-width: 520px; container-type: inline-size; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge), 0 40px 100px -30px #ff2bd677; background: #0b0d13; min-height: 360px; }
+.isl-frame img { width: 100%; display: block; }
+.isl-frame.swap img { animation: vcIn .45s cubic-bezier(.2,.8,.2,1); }
+.isl-frame.empty::after { content: attr(data-empty); }
+.isl-qqtext { position: absolute; left: 8.2%; top: 33.6%; width: 85.5%; height: 42.5%; font: 600 3.2cqw/1.38 var(--f-display); color: #b8bdc9; overflow: hidden; pointer-events: none; }
+.isl-side h3 { margin: 6px 0 8px; font: 800 clamp(26px, 3vw, 40px)/1 var(--f-display); letter-spacing: -.02em; }
+.isl-side p { color: var(--mute); margin: 0 0 18px; }
+.isl-tabs { display: flex; flex-wrap: wrap; gap: 2px 4px; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--edge); position: relative; }
+.isl-tabs::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--neon)); opacity: .6; }
+.isl-tabs button { position: relative; border: 0; background: transparent; color: var(--mute); font: 600 13px/1 var(--f-mono); letter-spacing: .06em; padding: 9px 10px; cursor: pointer; }
+.isl-tabs button:hover { color: var(--ink); }
+.isl-tabs button.on { color: var(--ink); background: #ffffff0d; border-radius: 8px; }
+.isl-tabs button.on::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon); }
+.isl-tabs button.noimg { opacity: .4; cursor: default; }
+.isl-tabs button.noimg:hover { color: var(--mute); }
+.band { margin: 0 0 56px; display: grid; gap: 12px; }
+.band-shot { border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge), 0 30px 80px -30px #00e5ff55; }
+.band-shot img { width: 100%; display: block; }
+.band figcaption, .lp2 figcaption { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-size: 14px; color: var(--mute); }
+.band figcaption b, .lp2 figcaption b { font: 700 16px/1.2 var(--f-display); color: var(--ink); }
+.lp2 { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: end; margin-bottom: 64px; }
+.lp2 figure { margin: 0; display: grid; gap: 12px; }
+.lp2 .shot { border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge), 0 30px 80px -30px #ff2bd655; }
+.lp2 .shot img { width: 100%; display: block; }
+@media (max-width: 960px) { .isl { grid-template-columns: minmax(0, 1fr); } .isl-frame { max-width: 460px; } .lp2 { grid-template-columns: minmax(0, 1fr); } .lp2 .side { max-width: 220px; } }
+
 /* ===== адаптив ===== */
 @media (max-width: 760px) {
   .bar { gap: 12px; }
@@ -913,7 +943,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
       </div>
       <div class="duo-dev">
         <figure class="dev pc">
-          <div class="pc-frame"><div class="shot dev-scr" data-capk="capShell"><img src="media/shot-shell.jpg" alt="Vitrina"></div></div>
+          <div class="pc-frame"><div class="shot dev-scr" data-capk="capShell"><img src="media/r-games.jpg" alt="Vitrina"></div></div>
           <div class="pc-stand" aria-hidden="true"></div>
           <figcaption><b>PC · Вітрина</b><span data-t="pcCap"></span></figcaption>
         </figure>
@@ -923,8 +953,28 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
           <figcaption><b>Steam Deck · CyberHub</b><span class="deck-tabs"><button type="button" class="on" data-ds="0">CyberHub</button><button type="button" data-ds="1" data-t="tabKb"></button></span></figcaption>
         </figure>
       </div>
-      <p class="idx sat-label" data-t="insideLabel"></p>
-      <div class="inside" id="inside"></div>
+      <div class="isl">
+        <div class="isl-shot">
+          <div class="shot isl-frame" data-capk="capIsland" id="isl-frame"><img id="isl-img" src="media/r-music.jpg" alt=""><div class="isl-qqtext" id="isl-qqtext" hidden></div></div>
+        </div>
+        <div class="isl-side">
+          <span class="idx" data-t="islIdx"></span>
+          <h3 data-t="islH"></h3>
+          <p data-t="islP"></p>
+          <div class="isl-tabs" id="isl-tabs" role="tablist"></div>
+          <ul class="vc-feat" id="isl-feat"></ul>
+        </div>
+      </div>
+
+      <figure class="band">
+        <div class="shot band-shot" data-capk="capDock"><img src="media/r-dock.jpg" alt=""></div>
+        <figcaption><b data-t="dockH"></b><span data-t="dockP"></span></figcaption>
+      </figure>
+
+      <div class="lp2">
+        <figure><div class="shot" data-capk="capLp"><img src="media/r-launchpad.jpg" alt=""></div><figcaption><b>Launchpad</b><span data-t="lpP"></span></figcaption></figure>
+        <figure class="side"><div class="shot" data-capk="capSide"><img src="media/r-side.jpg" alt=""></div><figcaption><b data-t="sideH"></b><span data-t="sideP"></span></figcaption></figure>
+      </div>
 
       <div class="tool" id="tool-media">
         <div class="vis">
@@ -1216,8 +1266,24 @@ const T = {
     pubFeat: ["Collects news from 8 feeds and sites every few hours", "An AI classifier decides whether a story is worth a post", "A duplicate judge checks against what's already published", "Rewrites and translates into Ukrainian with one headline style and emoji", "Long reads go to Telegraph, YouTube videos get their own post", "Lays out a branded image with a badge and watermark", "Backup Gemini models take over if the main one fails", "Two satellite bots: an X feed and esports results"],
     pcCap: "live screenshot · style C",
     insideLabel: "Inside the system",
-    capShell: "Vitrina · desktop",
+    capShell: "Vitrina · Games",
     inside: [["Island", "hub at the top of the screen", ["Tabs QQ, Day, Agents, Music, Control, System", "Live Claude Code status", "Hides in games, notifications come as a summary after"]], ["Control panel", "PC modes live here now", ["Editing, Gaming, Watching, Restore all in one tap", "Sound, mixer, brightness of both monitors, HDR", "Live hardware: GPU, VRAM, CPU, RAM"]], ["Launcher and dock", "games and apps", ["Games from every store in one library", "Dock with magnification and smart hide", "Ctrl+Alt+D brings Vitrina over every window"]], ["CYBER PAD", "the Deck as a PC remote", ["Gamepad and UA/EN keyboard for the PC", "Apps, media, AE and Claude Code hotkeys", "Third screen, wake the PC, send files"]]],
+    islSoon: "screenshot coming soon",
+    islIdx: "island · hub at the top of the screen",
+    islH: "The island — one place for everything",
+    islP: "What used to live in separate utilities now lives in the island's tabs. Click a tab to see real screenshots.",
+    islTabs: ["QQ", "DAY", "AGENTS", "MUSIC", "CONTROL", "SHELF", "MODES", "TRAY", "SYSTEM"],
+    islFeat: {"qq": ["Voice assistant: Ctrl+Alt+Q and just talk", "Work and Personal profiles, VOICE and MIC buttons", "Files from Explorer: compress, remove background, convert, cut audio", "Scenarios: one request opens a set of apps", "Models wake on the first word and unload after 5 minutes of silence"], "day": ["Today's tasks and daily rhythm", "Break reminders", "No screenshot yet — coming soon"], "agents": ["Live Claude Code status from hooks", "See who's working and who waits for an answer", "No screenshot yet — coming soon"], "music": ["“Now playing” from any player, even Chrome", "Skip and pause without switching windows", "MilkDrop visualiser on the main or second monitor", "Presets: by beat, random, mashup, search and favourites"], "pult": ["Network, Bluetooth, night light, HDR as tiles", "Output device, focus, microphone", "Volume and mic, per-app mixer", "Brightness of both monitors together or apart"], "shelf": ["A shelf for files and text at hand", "No screenshot yet — coming soon"], "modes": ["The old “PC modes” utility now lives here", "Editing & design, Gaming, Watching, Restore all", "Each mode: power plan, background apps, priorities", "The active mode is highlighted"], "tray": ["Own tray in the same design", "No screenshot yet — coming soon"], "sys": ["Live CPU, GPU, VRAM, RAM load with a graph", "Free memory in one click", "Disks and uptime", "Task Manager, restart Explorer, clear temp", "Sleep, restart, shut down — hold 1.2 s so nothing fires by accident"]},
+    qqHelp: "Ctrl+Alt+Q — і просто говори. «Відкрий папку Проєкти», «останній проєкт AE», «останній рендер», «режим монтажу». Виділи файл у Провіднику: «стисни», «прибери фон», «конвертуй у mp4», «виріж звук». Скопіюй текст: «переклади на англійську», «скороти». «Нагадай через 20 хвилин зробити рендер». Сценарії: «граємо в марвел», «створи сценарій стрім: OBS, дискорд, спотіфай». Моделі вмикаються на перше слово й вимикаються через 5 хв тиші.",
+    dockH: "Dock",
+    dockP: "groups with separators, running-app dots, an Inbox counter, holo floor.",
+    lpP: "every app by category, search for apps, files and settings.",
+    sideH: "Collapsed Vitrina",
+    sideP: "clock and tab counters.",
+    capIsland: "Island",
+    capDock: "Dock",
+    capLp: "Launchpad",
+    capSide: "Vitrina · sidebar",
   },
   uk: {
     tag: "Графіка · Моушн · Вайбкодинг — 2026",
@@ -1342,8 +1408,24 @@ const T = {
     pubFeat: ["Збирає новини з 8 стрічок і сайтів кожні кілька годин", "AI-класифікатор вирішує, чи «варта новина поста»", "Суддя повторів звіряє з уже опублікованим, щоб не було дублів", "Переписує й перекладає українською, тримає єдиний стиль заголовків з емодзі", "Довгі матеріали йдуть лонгрідом у Telegraph, відео з YouTube — окремим постом", "Верстає брендовану картинку з плашкою й водяним знаком", "Запасні моделі Gemini підхоплюють, якщо основна впала", "Ще два супутні боти: X-стрічка й результати кіберспорту"],
     pcCap: "живий знімок · стиль C",
     insideLabel: "Всередині системи",
-    capShell: "Вітрина · робочий стіл",
+    capShell: "Вітрина · Ігри",
     inside: [["Острів", "хаб угорі екрана", ["Вкладки QQ, День, Агенти, Музика, Пульт, Система", "Статуси Claude Code наживо", "У грі ховається, сповіщення — зведенням після"]], ["Пульт", "режими ПК тепер тут", ["Монтаж, Ігри, Перегляд, Повернути все — один дотик", "Звук, мікшер, яскравість обох моніторів, HDR", "Залізо наживо: GPU, VRAM, CPU, RAM"]], ["Лаунчер і док", "ігри й програми", ["Ігри з усіх магазинів в одній бібліотеці", "Док зі збільшенням і розумним хованням", "Ctrl+Alt+D — Вітрина поверх усіх вікон"]], ["CYBER PAD", "Deck як пульт ПК", ["Геймпад і клавіатура UA/EN для ПК", "Програми, медіа, гарячі клавіші AE і Claude Code", "Третій екран, пробудження ПК, файли"]]],
+    islSoon: "знімок скоро",
+    islIdx: "острів · хаб угорі екрана",
+    islH: "Острів — одне місце для всього",
+    islP: "Те, що раніше жило в окремих утилітах, тепер у вкладках острова. Натисніть вкладку — справжні знімки.",
+    islTabs: ["QQ", "ДЕНЬ", "АГЕНТИ", "МУЗИКА", "ПУЛЬТ", "ПОЛКА", "РЕЖИМИ", "ТРЕЙ", "СИСТЕМА"],
+    islFeat: {"qq": ["Голосовий асистент: Ctrl+Alt+Q і просто говори", "Профілі «Робоче» й «Особисте», кнопки ГОЛОС і MIC", "Файли з Провідника: стисни, прибери фон, конвертуй, виріж звук", "Сценарії: один запит відкриває набір програм", "Моделі вмикаються на перше слово й вимикаються через 5 хв тиші"], "day": ["Задачі на сьогодні й ритм дня", "Нагадування про перерви", "Знімка немає — покажу, щойно буде"], "agents": ["Статуси Claude Code наживо з хуків", "Видно, хто працює, а хто чекає на відповідь", "Знімка немає — покажу, щойно буде"], "music": ["«Зараз грає» з будь-якого плеєра, навіть з Chrome", "Перемикання й пауза без переходу у вікно", "MilkDrop-візуалізатор на основному чи другому моніторі", "Пресети: за ритмом, випадково, мешап, пошук і обране"], "pult": ["Мережа, Bluetooth, нічне світло, HDR — плитками", "Вибір пристрою виводу, фокус, мікрофон", "Гучність і мікрофон, мікшер за програмами", "Яскравість обох моніторів разом або окремо"], "shelf": ["Полиця для файлів і тексту під рукою", "Знімка немає — покажу, щойно буде"], "modes": ["Колишня утиліта «Режими ПК» — тепер тут", "Монтаж і дизайн, Ігри, Перегляд, Повернути все", "Кожен режим: план живлення, фонові програми, пріоритети", "Активний режим підсвічено"], "tray": ["Власний трей у тому ж дизайні", "Знімка немає — покажу, щойно буде"], "sys": ["Навантаження CPU, GPU, VRAM, ОЗУ наживо з графіком", "Звільнити пам'ять однією кнопкою", "Диски й аптайм", "Диспетчер, перезапуск Провідника, очищення temp", "Сон, перезавантаження, вимкнення — утримати 1,2 с, щоб не натиснути випадково"]},
+    qqHelp: "Ctrl+Alt+Q — і просто говори. «Відкрий папку Проєкти», «останній проєкт AE», «останній рендер», «режим монтажу». Виділи файл у Провіднику: «стисни», «прибери фон», «конвертуй у mp4», «виріж звук». Скопіюй текст: «переклади на англійську», «скороти». «Нагадай через 20 хвилин зробити рендер». Сценарії: «граємо в марвел», «створи сценарій стрім: OBS, дискорд, спотіфай». Моделі вмикаються на перше слово й вимикаються через 5 хв тиші.",
+    dockH: "Док",
+    dockP: "групи з роздільниками, крапки запущених програм, лічильник «Вхідних», голо-підлога.",
+    lpP: "усі програми за категоріями, пошук програм, файлів і налаштувань.",
+    sideH: "Згорнута Вітрина",
+    sideP: "годинник і лічильники вкладок.",
+    capIsland: "Острів",
+    capDock: "Док",
+    capLp: "Launchpad",
+    capSide: "Вітрина · бокова панель",
   }
 };
 
@@ -1543,11 +1625,28 @@ $("#qq-log").addEventListener("click", e => { const bt = e.target.closest(".qq-b
 (function qqClock() { const el = $("#qq-clock"); if (el) el.textContent = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); setTimeout(qqClock, 30000); })();
 
 
-/* ---------- CYBER//DECK: ПК + Deck і що всередині ---------- */
+/* ---------- CYBER//DECK: ПК + Deck, острів зі справжніми вкладками ---------- */
+const ISL = ["qq", "day", "agents", "music", "pult", "shelf", "modes", "tray", "sys"];
+const ISL_IMG = { qq: "r-qq.png", music: "r-music.jpg", pult: "r-pult.jpg", modes: "r-modes.jpg", sys: "r-system.jpg" };
+let islCur = "music";
 function renderEco() {
-  $("#inside").innerHTML = t("inside").map(([h, sub, list]) => `<article class="in-card"><h3>${h}</h3><span class="mono">${sub}</span><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></article>`).join("");
+  const names = t("islTabs");
+  $("#isl-tabs").innerHTML = ISL.map((k, i) => `<button type="button" role="tab" id="isl-${k}" data-k="${k}" class="${k === islCur ? "on" : ""}${ISL_IMG[k] ? "" : " noimg"}" aria-selected="${k === islCur}"${ISL_IMG[k] ? "" : ` disabled title="${t("islSoon")}"`}>${names[i]}</button>`).join("");
+  showIsl(islCur);
   $("#crm-facets").innerHTML = t("crmFacets").map(x => `<i>${x}</i>`).join("");
 }
+function showIsl(k, anim) {
+  islCur = k;
+  $$("#isl-tabs button").forEach(b => { b.classList.toggle("on", b.dataset.k === k); b.setAttribute("aria-selected", b.dataset.k === k); });
+  const f = t("islFeat")[k] || [];
+  $("#isl-feat").innerHTML = f.map(x => `<li>${x}</li>`).join("");
+  const img = ISL_IMG[k], fr = $("#isl-frame");
+  fr.classList.toggle("empty", !img);
+  if (img) { $("#isl-img").src = `media/${img}`; $("#isl-img").hidden = false; } else $("#isl-img").hidden = true;
+  const qt = $("#isl-qqtext"); qt.hidden = k !== "qq"; qt.textContent = t("qqHelp");
+  if (anim) { fr.classList.remove("swap"); void fr.offsetWidth; fr.classList.add("swap"); }
+}
+$("#isl-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { showIsl(b.dataset.k, true); sfx("tick"); } });
 $$(".deck-tabs button").forEach(b => b.addEventListener("click", e => {
   e.stopPropagation();
   $$(".deck-tabs button").forEach(x => x.classList.toggle("on", x === b));
