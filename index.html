@@ -530,6 +530,29 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 @media (max-width: 960px) { .qq { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .disc { grid-template-columns: minmax(0, 1fr); margin-top: 24px; } .qq-island { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 20px; } .qq-orb { width: 72px; height: 72px; } }
 
+
+/* ===== екосистема ===== */
+.eco { position: relative; height: clamp(300px, 40vw, 420px); margin-bottom: 56px; background: radial-gradient(500px 260px at 50% 50%, #00e5ff14, transparent 70%), var(--panel); box-shadow: 0 0 0 1px var(--edge); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+.eco-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eco-lines line { stroke: #24304a; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 6 8; animation: ecoflow 1.6s linear infinite; }
+.eco-lines line.hl { stroke: var(--neon); filter: drop-shadow(0 0 4px var(--neon)); }
+@keyframes ecoflow { to { stroke-dashoffset: -28; } }
+.eco-nodes { position: absolute; inset: 0; }
+.eco-n { position: absolute; transform: translate(-50%, -50%); display: grid; gap: 2px; justify-items: center; padding: 12px 16px; min-width: 110px; background: #070a10; border: 1px solid var(--edge); color: var(--ink); cursor: pointer; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: border-color .2s, box-shadow .2s; }
+.eco-n b { font: 800 16px/1.1 var(--f-display); }
+.eco-n span { font: 400 11px/1.2 var(--f-mono); color: var(--mute); }
+.eco-n.core { padding: 18px 24px; border-color: var(--magenta); box-shadow: 0 0 40px -10px var(--magenta); }
+.eco-n.core b { font-size: 22px; color: var(--magenta); }
+.eco-n:hover, .eco-n.hl { border-color: var(--neon); box-shadow: 0 0 30px -8px var(--neon); }
+.eco-info { position: absolute; left: 16px; right: 16px; bottom: 10px; margin: 0; color: var(--neon); font-size: 12px; }
+.deck-list { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 4px; }
+.deck-list li::marker { color: var(--magenta); }
+.nda.wide { grid-column: 1 / -1; }
+.nda .live { display: inline-block; margin-bottom: 14px; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--ok); }
+.facets { display: flex; flex-wrap: wrap; gap: 6px; margin: -10px 0 22px; }
+.facets i { font: 400 12px/1 var(--f-mono); font-style: normal; padding: 7px 10px; border: 1px solid var(--edge); color: var(--neon); }
+@media (max-width: 760px) { .eco { height: 380px; } .eco-n { min-width: 0; padding: 8px 10px; } .eco-n b { font-size: 13px; } .eco-n.core b { font-size: 16px; } .eco-n span { display: none; } }
+
 /* ===== адаптив ===== */
 @media (max-width: 760px) {
   .bar { gap: 12px; }
@@ -702,8 +725,13 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <div><span class="idx">04</span><h2 data-t="toolsH"></h2></div>
         <p data-t="toolsP"></p>
       </div>
+      <div class="eco" id="eco">
+        <svg class="eco-lines" id="eco-lines" aria-hidden="true"></svg>
+        <div class="eco-nodes" id="eco-nodes"></div>
+        <p class="eco-info mono" id="eco-info" aria-live="polite"></p>
+      </div>
 
-      <div class="tool">
+      <div class="tool" id="tool-media">
         <div class="vis">
           <div class="tabs" role="group">
             <button class="btn" type="button" id="mt-home" data-shot="media" data-i="0" aria-pressed="true" data-t="tabAll"></button>
@@ -719,7 +747,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         </div>
       </div>
 
-      <div class="tool flip">
+      <div class="tool flip" id="tool-shell">
         <div class="vis">
           <div class="tabs" role="group">
             <button class="btn" type="button" id="sh-home" data-shot="shell" data-i="0" aria-pressed="true" data-t="tabHome"></button>
@@ -736,7 +764,24 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         </div>
       </div>
 
-      <div class="tool">
+      <div class="tool" id="tool-deck">
+        <div class="vis">
+          <div class="tabs" role="group">
+            <button class="btn" type="button" id="dk-home" data-shot="deck" data-i="0" aria-pressed="true">CyberHub</button>
+            <button class="btn" type="button" id="dk-lib" data-shot="deck" data-i="1" aria-pressed="false" data-t="tabLib"></button>
+            <button class="btn" type="button" id="dk-kb" data-shot="deck" data-i="2" aria-pressed="false" data-t="tabKb"></button>
+          </div>
+          <div class="shot tilt" data-tilt id="shot-deck" data-capk="capDeck"><img src="media/shot-deck-home.jpg" alt="" loading="lazy"><img class="off" src="media/shot-deck-lib.jpg" alt="" loading="lazy"><img class="off" src="media/shot-deck-kb.jpg" alt="" loading="lazy"></div>
+        </div>
+        <div>
+          <h3 data-t="deckH"></h3>
+          <p data-t="deckP1"></p>
+          <ul class="deck-list" id="deck-list"></ul>
+          <span class="mono">Decky plugin · CSS theme · Sunshine / Moonlight · SSH · Python</span>
+        </div>
+      </div>
+
+      <div class="tool" id="tool-modes">
         <div class="vis modes">
           <div class="shot" data-capk="capModes"><img src="media/shot-modes.jpg" alt="" loading="lazy"></div>
           <div class="mode-list" id="modes"></div>
@@ -762,11 +807,6 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
           <p data-t="lfP"></p>
           <span class="mono">C# · Win32</span>
         </div>
-      </div>
-      <p class="idx sat-label" data-t="alsoLabel"></p>
-      <div class="sats">
-        <article class="sat"><h3 data-t="also1H"></h3><p data-t="also1P"></p><span class="mono">Node.js · Lua · PowerShell</span></article>
-        <article class="sat"><h3 data-t="also2H"></h3><p data-t="also2P"></p><span class="mono">Python · PowerShell</span></article>
       </div>
     </section>
 
@@ -841,18 +881,20 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <p data-t="crmP"></p>
       </div>
       <div class="crm">
+        <button type="button" class="nda wide" id="nda-2">
+          <span class="stamp">NDA</span>
+          <span class="live" data-t="crmLive"></span>
+          <h3 data-t="crm2H"></h3>
+          <p data-t="crm2P"></p>
+          <span class="facets" id="crm-facets"></span>
+          <span class="redact" aria-hidden="true"><i style="width:74%"></i><i style="width:93%"></i><i style="width:58%"></i><i style="width:80%"></i></span>
+          <span class="ask" data-t="crmAsk"></span>
+        </button>
         <button type="button" class="nda" id="nda-1">
           <span class="stamp">NDA</span>
           <h3 data-t="crm1H"></h3>
           <p data-t="crm1P"></p>
           <span class="redact" aria-hidden="true"><i style="width:82%"></i><i style="width:64%"></i><i style="width:91%"></i><i style="width:47%"></i></span>
-          <span class="ask" data-t="crmAsk"></span>
-        </button>
-        <button type="button" class="nda" id="nda-2">
-          <span class="stamp">NDA</span>
-          <h3 data-t="crm2H"></h3>
-          <p data-t="crm2P"></p>
-          <span class="redact" aria-hidden="true"><i style="width:74%"></i><i style="width:93%"></i><i style="width:58%"></i><i style="width:80%"></i></span>
           <span class="ask" data-t="crmAsk"></span>
         </button>
       </div>
@@ -912,8 +954,8 @@ const T = {
     viewer: "Viewer",
     aeCap: "Try it: give the agent commands, then drag the playhead. This is a diagram of the process; client footage is not shown.",
     build: "Build all", reset: "Reset",
-    toolsH: "Tools<br>I use every day",
-    toolsP: "Software for my own PC: instead of online services, extra clicks and paid utilities.",
+    toolsH: "One ecosystem<br>instead of ten utilities",
+    toolsP: "It started as separate utilities: a desktop showcase, PC modes, a layout fixer. Now it's one system: the Vitrina shell with an island hub, PC modes and sound inside it, the QQ voice assistant, the media tool as its engine, and a Steam Deck that works as the console and remote, synced with the PC. Click a node.",
     tabBg: "Remove background", tabVoice: "Change voice",
     mediaH: "A media tool instead of online services",
     mediaP1: "One local app instead of ElevenLabs, remove.bg, converters and compressors: compress, trim, remove backgrounds, upscale, slow motion, denoise, change voices, transcribe, batch downloads, split audio from video and import straight into After Effects.",
@@ -925,7 +967,7 @@ const T = {
     modesP1: "Editing, gaming or watching: power plan and background apps switch on their own.",
     modesP2: "Along the way we found why the PC kept shutting down (power cuts) and added restoring open apps after a crash.",
     lfH: "Keyboard layout, fixed with one key",
-    lfP: "Typed in the wrong layout? Pause retypes the word or the selection. I write in three languages, so this saves me every day.",
+    lfP: "Typed in the wrong layout? Pause retypes the word or the selection between English and Ukrainian. I switch languages all day, so this saves me every day.",
     lfLabel: "Type something with the wrong layout",
     lfHint: "press Pause (or click it) · EN ↔ UK",
     sitesH: "Websites",
@@ -947,9 +989,9 @@ const T = {
     n: [["Sources", "news sites and feeds"], ["Filter", "normalise and drop the noise"], ["AI", "rewrites the story in Ukrainian"], ["Layout", "image with a badge and watermark"], ["Post", "on schedule, no hands"]],
     run: "Run the pipeline ▶", running: "Running…", posted: "<b>Posted.</b> A fresh story is in the channel.",
     crmH: "Systems<br>for teams",
-    crmP: "I designed the workflow logic of two CRMs for real teams. Both are under NDA, so only the gist is here.",
+    crmP: "Two systems for real teams, both under NDA, so only the outline is here. The media-buying one has grown into a platform the whole team works in every day.",
     crm1H: "CRM for a design agency", crm1P: "How a design agency team works, built into a CRM.",
-    crm2H: "CRM for a media-buying team", crm2P: "How a media-buying team works, built into a CRM.",
+    crm2H: "Platform for a media-buying team", crm2P: "Started as a hard CRM for media buying and grew into a combine for the whole team's ecosystem: analytics departments, an API for daily work and for the creative department, metric flow and more. Implemented and running across a large team.",
     crmAsk: "click to decrypt",
     crmDeny: ["ACCESS DENIED", "client data · under NDA", "decryption key: a call with me", "████████████████████"],
     end: "Happy to tell more<br>about any case.",
@@ -983,7 +1025,7 @@ const T = {
     showMore: "Show {n} more",
     playCat: "▶ Play this category",
     qqH: "QQ — my local<br>voice assistant",
-    qqP: "A personal AI that lives on my PC, not in the cloud. Wake it with a phrase or a hotkey, talk in Ukrainian or Russian, and it controls the computer, translates, remembers and hands bigger jobs to an agent.",
+    qqP: "A personal AI that lives on my PC, not in the cloud. Wake it with a phrase or a hotkey, talk to it in Ukrainian, and it controls the computer, translates, remembers and hands bigger jobs to an agent.",
     qqTry: "Try a command:",
     qqPipe: [["Wake word", "“Hey, QQ” — sherpa-onnx on CPU"], ["Ears", "Whisper large-v3-turbo / Parakeet, local"], ["Brain", "Gemma 3 12B in Ollama, loads on demand and unloads after 5 min"], ["Hands", "tool calling: volume, media, brightness, apps, files, reminders; Goose agent asks permission with buttons"], ["Voice", "Supertonic TTS on CPU, answers phrase by phrase"], ["Memory", "work and personal profiles, shared with Claude Code and Codex over MCP"]],
     qqNote: "Lives in the Vitrina island (Ctrl+Alt+Q). The GPU stays free for games.",
@@ -991,11 +1033,16 @@ const T = {
     tabAll: "All tools",
     tabCC: "Control center",
     tabDock: "Dock",
-    alsoLabel: "Also built",
-    also1H: "Russian addons for WoW",
-    also1P: "A patcher that makes game addons speak Russian while the game itself stays in Ukrainian, plus fixes for layout and keys.",
-    also2H: "Backup of every AI chat",
-    also2P: "Snapshots and increments of all Claude Code chats, projects and skills, with one-click restore on a new PC."
+    eco: [["vitrina", "Vitrina", "PC shell", "Transparent desktop layer, menu bar, Dock, Launchpad and the island hub. Everything else plugs into it.", "tool-shell"], ["island", "Island", "hub", "One place for QQ, PC modes, music, system, tray and agent status. Hides itself in games.", "tool-shell"], ["qq", "QQ", "voice", "Local voice assistant: wake word, speech, Gemma 3 12B, tools, voice answers.", "qq"], ["modes", "PC modes", "power", "Editing, gaming, watching: power plan, background apps, cache. Lives in the island now.", "tool-modes"], ["media", "Media", "engine", "Compression, conversion, background removal, voice and downloads. QQ calls it as a tool.", "tool-media"], ["deck", "Steam Deck", "console", "CyberHub on the Deck: third screen, PC desktop, wake, music, files and gamepad, synced with the PC.", "tool-deck"]],
+    ecoHint: "› click a node to jump to it",
+    tabLib: "Library",
+    tabKb: "Keyboard",
+    capDeck: "Steam Deck · CYBER//DECK",
+    deckH: "CYBER//DECK — Steam Deck as the console of the system",
+    deckP1: "My own CyberHub home screen and theme in the same style as the PC, synced with it over the home network:",
+    deckList: ["Third screen: the Deck becomes an extra monitor for the PC at 90 Hz", "PC desktop on the Deck from another room", "Wake the PC, control its music, send files", "Deck as a full PC gamepad, games from the PC in the library", "HUD with CPU/GPU temperature, RAM and ping to the PC"],
+    crmLive: "● LIVE · large team",
+    crmFacets: ["CRM", "Analytics departments", "Work API", "Creative department", "Metric flow", "Roles & access"]
   },
   uk: {
     tag: "Графіка · Моушн · Вайбкодинг — 2026",
@@ -1019,8 +1066,8 @@ const T = {
     viewer: "Перегляд",
     aeCap: "Спробуйте: дайте агенту команди, потім потягніть плейхед. Це схема процесу; кадри клієнтських роликів не показую.",
     build: "Зібрати все", reset: "Скинути",
-    toolsH: "Інструменти,<br>якими я користуюсь",
-    toolsP: "Програми для власного ПК: замість онлайн-сервісів, зайвих кліків і платних утиліт.",
+    toolsH: "Одна екосистема<br>замість десятка утиліт",
+    toolsP: "Починалося з окремих утиліт: вітрина робочого столу, режими ПК, виправлення розкладки. Тепер це одна система: оболонка Вітрина з островом-хабом, режими ПК і звук усередині неї, голосовий асистент QQ, медіаінструмент як рушій і Steam Deck як консоль і пульт, синхронізований з ПК. Натисніть на вузол.",
     tabBg: "Прибрати фон", tabVoice: "Змінити голос",
     mediaH: "Медіаінструмент замість онлайн-сервісів",
     mediaP1: "Один локальний застосунок замість ElevenLabs, remove.bg, конвертерів і компресорів: стиснення, обрізка, видалення фону, апскейл, слоумо, шумодав, зміна голосу, розшифровка, пакетне завантаження, звук окремо від відео й імпорт одразу в After Effects.",
@@ -1032,7 +1079,7 @@ const T = {
     modesP1: "Монтаж, ігри чи перегляд: план живлення й фонові програми перемикаються самі.",
     modesP2: "Принагідно знайшли, чому ПК раптово вимикався (зникало світло), і додали відновлення відкритих програм після збою.",
     lfH: "Розкладка однією клавішею",
-    lfP: "Набрали не в тій розкладці? Pause передруковує слово чи виділення. Я пишу трьома мовами, тож це рятує щодня.",
+    lfP: "Набрали не в тій розкладці? Pause передруковує слово чи виділення між англійською й українською. Я весь день перемикаю мови, тож це рятує щодня.",
     lfLabel: "Наберіть щось не в тій розкладці",
     lfHint: "натисніть Pause (або клацніть) · EN ↔ UK",
     sitesH: "Сайти",
@@ -1054,9 +1101,9 @@ const T = {
     n: [["Джерела", "новинні сайти й стрічки"], ["Відбір", "нормалізація й відсів шуму"], ["AI", "переписує новину українською"], ["Верстка", "картинка з плашкою й водяним знаком"], ["Пост", "за розкладом, без рук"]],
     run: "Запустити конвеєр ▶", running: "Працює…", posted: "<b>Опубліковано.</b> Свіжа новина вже в каналі.",
     crmH: "Системи<br>для команд",
-    crmP: "Продумав логіку роботи двох CRM для реальних команд. Обидві під NDA, тож тут лише суть.",
+    crmP: "Дві системи для реальних команд, обидві під NDA, тож тут лише контури. Та, що для медіабаїнгу, виросла в платформу, де щодня працює вся команда.",
     crm1H: "CRM для дизайн-агенції", crm1P: "Як працює команда дизайн-агенції, вбудовано в CRM.",
-    crm2H: "CRM для медіабаїнгу", crm2P: "Як працює команда медіабаїнгу, вбудовано в CRM.",
+    crm2H: "Платформа для команди медіабаїнгу", crm2P: "Починалася як жорстка CRM для медіабаїнгу й виросла в комбайн для екосистеми всієї команди: відділи аналітики, API для роботи й креативного відділу, metric flow та інше. Впроваджена й працює у великій команді.",
     crmAsk: "клікніть, щоб розшифрувати",
     crmDeny: ["ДОСТУП ЗАБОРОНЕНО", "дані клієнта · під NDA", "ключ розшифрування: дзвінок зі мною", "████████████████████"],
     end: "Розповім більше<br>про будь-який кейс.",
@@ -1090,7 +1137,7 @@ const T = {
     showMore: "Показати ще {n}",
     playCat: "▶ Дивитися цю категорію",
     qqH: "QQ — мій локальний<br>голосовий асистент",
-    qqP: "Персональний AI, що живе на моєму ПК, а не в хмарі. Будиться фразою або клавішею, розуміє українську й російську, керує комп'ютером, перекладає, запам'ятовує й передає більші задачі агенту.",
+    qqP: "Персональний AI, що живе на моєму ПК, а не в хмарі. Будиться фразою або клавішею, говорить українською, керує комп'ютером, перекладає, запам'ятовує й передає більші задачі агенту.",
     qqTry: "Спробуйте команду:",
     qqPipe: [["Слово-пробудження", "«Ей, Кью-Кью» — sherpa-onnx на CPU"], ["Вуха", "Whisper large-v3-turbo / Parakeet, локально"], ["Мозок", "Gemma 3 12B в Ollama, вантажиться на запит і вивантажується за 5 хв"], ["Руки", "виклик інструментів: гучність, медіа, яскравість, програми, файли, нагадування; агент Goose питає дозволу кнопками"], ["Голос", "Supertonic TTS на CPU, відповідає по фразах"], ["Пам'ять", "профілі «Робоче» й «Особисте», спільні з Claude Code і Codex через MCP"]],
     qqNote: "Живе в острові Вітрини (Ctrl+Alt+Q). Відеокарта лишається вільною для ігор.",
@@ -1098,11 +1145,16 @@ const T = {
     tabAll: "Усі інструменти",
     tabCC: "Пункт керування",
     tabDock: "Док",
-    alsoLabel: "Також зроблено",
-    also1H: "Російські аддони для WoW",
-    also1P: "Патчер, який перекладає ігрові аддони російською, поки сама гра лишається українською, плюс виправлення розкладки й клавіш.",
-    also2H: "Бекап усіх AI-чатів",
-    also2P: "Знімки й інкременти всіх чатів Claude Code, проєктів і скілів з відновленням на новому ПК в один клік."
+    eco: [["vitrina", "Вітрина", "оболонка ПК", "Прозорий шар робочого столу, рядок меню, Док, Launchpad і острів-хаб. Усе інше підключається сюди.", "tool-shell"], ["island", "Острів", "хаб", "Одне місце для QQ, режимів ПК, музики, системи, трею й статусу агентів. Ховається в іграх.", "tool-shell"], ["qq", "QQ", "голос", "Локальний голосовий асистент: слово-пробудження, мовлення, Gemma 3 12B, інструменти, відповідь голосом.", "qq"], ["modes", "Режими ПК", "живлення", "Монтаж, ігри, перегляд: план живлення, фонові програми, кеш. Тепер живуть в острові.", "tool-modes"], ["media", "Медіа", "рушій", "Стиснення, конвертація, видалення фону, голос і завантаження. QQ викликає його як інструмент.", "tool-media"], ["deck", "Steam Deck", "консоль", "CyberHub на Deck: третій екран, робочий стіл ПК, пробудження, музика, файли й геймпад — синхронно з ПК.", "tool-deck"]],
+    ecoHint: "› натисніть на вузол, щоб перейти",
+    tabLib: "Бібліотека",
+    tabKb: "Клавіатура",
+    capDeck: "Steam Deck · CYBER//DECK",
+    deckH: "CYBER//DECK — Steam Deck як консоль усієї системи",
+    deckP1: "Власний головний екран CyberHub і тема в тому ж стилі, що й на ПК, синхронізовані з ним через домашню мережу:",
+    deckList: ["Третій екран: Deck стає додатковим монітором ПК на 90 Гц", "Робочий стіл ПК на Deck з іншої кімнати", "Розбудити ПК, керувати його музикою, передати файли", "Deck як повноцінний геймпад ПК, ігри з ПК у бібліотеці", "HUD з температурою CPU/GPU, RAM і пінгом до ПК"],
+    crmLive: "● LIVE · велика команда",
+    crmFacets: ["CRM", "Відділи аналітики", "Робочий API", "Креативний відділ", "Metric flow", "Ролі й доступи"]
   }
 };
 
@@ -1318,6 +1370,34 @@ $("#qq-cmds").addEventListener("click", async e => {
 });
 $("#qq-ans").addEventListener("click", e => { if (e.target.closest(".qq-btns button")) { e.target.closest(".qq-btns").innerHTML = `<em class="ok">✓</em>`; sfx("ok"); } });
 
+
+/* ---------- екосистема: карта вузлів ---------- */
+const ECO_POS = { vitrina: [50, 50], island: [30, 20], qq: [9, 52], modes: [30, 82], media: [70, 82], deck: [90, 38] };
+const ECO_EDGES = [["vitrina", "island"], ["island", "qq"], ["island", "modes"], ["qq", "media"], ["vitrina", "media"], ["vitrina", "deck"]];
+function renderEco() {
+  const items = t("eco");
+  $("#eco-lines").setAttribute("viewBox", "0 0 100 100"); $("#eco-lines").setAttribute("preserveAspectRatio", "none");
+  $("#eco-lines").innerHTML = ECO_EDGES.map(([a, b]) => { const [x1, y1] = ECO_POS[a], [x2, y2] = ECO_POS[b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" data-a="${a}" data-b="${b}"/>`; }).join("");
+  $("#eco-nodes").innerHTML = items.map(([k, name, role]) => { const [x, y] = ECO_POS[k]; return `<button type="button" class="eco-n${k === "vitrina" ? " core" : ""}" id="eco-${k}" data-k="${k}" style="left:${x}%;top:${y}%"><b>${name}</b><span>${role}</span></button>`; }).join("");
+  $("#eco-info").textContent = t("ecoHint");
+  $("#deck-list").innerHTML = t("deckList").map(x => `<li>${x}</li>`).join("");
+  $("#crm-facets").innerHTML = t("crmFacets").map(x => `<i>${x}</i>`).join("");
+}
+function ecoFocus(k) {
+  const it = t("eco").find(x => x[0] === k); if (!it) return;
+  $("#eco-info").textContent = `› ${it[1]} — ${it[3]}`;
+  $$("#eco-lines line").forEach(l => l.classList.toggle("hl", l.dataset.a === k || l.dataset.b === k));
+  $$("#eco-nodes .eco-n").forEach(n => n.classList.toggle("hl", n.dataset.k === k));
+}
+$("#eco-nodes").addEventListener("pointerover", e => { const b = e.target.closest(".eco-n"); if (b) ecoFocus(b.dataset.k); });
+$("#eco-nodes").addEventListener("focusin", e => { const b = e.target.closest(".eco-n"); if (b) ecoFocus(b.dataset.k); });
+$("#eco-nodes").addEventListener("click", e => {
+  const b = e.target.closest(".eco-n"); if (!b) return;
+  ecoFocus(b.dataset.k); sfx("open");
+  const target = document.getElementById(t("eco").find(x => x[0] === b.dataset.k)[4]);
+  if (target) setTimeout(() => target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 250);
+});
+
 /* картки дисциплін у шапці: одразу відкрити потрібну категорію */
 $$("[data-jump]").forEach(a => a.addEventListener("click", () => { filter = a.dataset.jump; expanded = false; renderFilms(); }));
 $$("[data-tilt]").forEach(el => {
@@ -1376,7 +1456,7 @@ $("#verdict").addEventListener("click", e => { if (e.target.id === "tr-next") { 
 
 /* ---------- pipeline ---------- */
 /* справжній воркфлоу з n8n: назви, типи, координати й зв'язки (вимкнені ноди прибрано) */
-const WF = {"n":[["Manual trigger","trig","manualTrigger",0,1744],["RSS Read","src","rssFeedRead",592,1232],["Filter","logic","filter",1728,1632],["Limit","logic","limit",2176,1632],["RSS Read1","src","rssFeedRead",592,1360],["RSS Read2","src","rssFeedRead",592,1488],["Merge","logic","merge",1152,1536],["Code in JavaScript","code","code",1504,1632],["Basic LLM Chain","ai","chainLlm",2624,1632],["Structured Output Parser","ai","outputParserStructured",2768,2160],["Code in JavaScript1","code","code",3600,1632],["Schedule Trigger","trig","scheduleTrigger",0,1616],["RSS Read7","src","rssFeedRead",704,1744],["Wait","logic","wait",480,1744],["Telegram UA","out","telegram",4256,1632],["Sort","logic","sort",2400,1632],["Execute Command1","data","executeCommand",3824,1632],["Read/Write Files from Disk","data","readWriteFile",4064,1632],["Google Gemini Chat Model","ai","lmChatGoogleGemini",2624,2160],["Groq Chat Model","ai","lmChatGroq",2032,2192],["RSS Read8","src","rssFeedRead",592,1872],["If row does not exist","data","dataTable",1952,1632],["Insert row","data","dataTable",4432,1632],["RSS Read4","src","rssFeedRead",592,2000],["RSS Read5","src","rssFeedRead",592,2128],["Wait1","logic","wait",592,1744],["Longform?","logic","if",3264,1616],["Translate","ai","chainLlm",3232,2048],["Structured Output Parser1","ai","outputParserStructured",3376,2272],["Code in JavaScript2","code","code",3600,2048],["Telegraph","out","httpRequest",4064,2032],["QA?","logic","if",3824,2048],["Telegram Longform","out","telegram",4256,2032],["Insert row1","data","dataTable",4432,2032],["Звіт","code","code",1616,2400],["Telegram Звіт","out","telegram",1856,2400],["Get published","data","dataTable",1520,0],["Filter1","logic","if",3024,1632],["Модель відповіла?","logic","if",2960,1872],["Mark seen","data","dataTable",2960,2048],["Google Gemini Chat Model1","ai","lmChatGoogleGemini",3232,2272],["RSS Read6","src","rssFeedRead",592,2288],["Відбір","logic","limit",1808,2000],["Вартий поста?","ai","textClassifier",2032,2000],["Mark skipped","data","dataTable",2224,2240],["Повна стаття","code","code",2320,1984],["Канал","out","httpRequest",2080,2704],["Суддя: підготовка","code","code",2304,2704],["Суддя повторів","ai","chainLlm",2544,2704],["Gemini · суддя","ai","lmChatGoogleGemini",2480,2928],["Схема судді","ai","outputParserStructured",2656,2928],["Gemini · виправлення","ai","lmChatGoogleGemini",2800,3104],["Суддя: вердикт","code","code",2832,2704],["Не повтор?","logic","if",3056,2704],["Повідомити про повтор","out","telegram",3280,2880],["Gemini · запас класифікації","ai","lmChatGoogleGemini",2784,2160],["Gemini · запас перекладу","ai","lmChatGoogleGemini",3392,2272],["Gemini · запас судді","ai","lmChatGoogleGemini",2320,2928],["Є відео YouTube?","logic","if",3824,1456],["Telegram UA відео","out","telegram",4256,1456]],"e":[[0,1,0],[0,4,0],[0,5,0],[0,13,0],[0,20,0],[0,23,0],[0,24,0],[0,36,0],[0,41,0],[1,6,0],[2,21,0],[3,15,0],[4,6,0],[5,6,0],[6,7,0],[6,34,0],[7,2,0],[8,37,0],[9,8,1],[11,1,0],[11,4,0],[11,5,0],[11,13,0],[11,20,0],[11,23,0],[11,24,0],[11,36,0],[11,41,0],[12,6,0],[13,25,0],[15,8,0],[16,17,0],[17,14,0],[18,8,1],[19,43,1],[20,6,0],[21,42,0],[14,22,0],[23,6,0],[24,6,0],[25,12,0],[26,27,0],[26,10,0],[27,29,0],[28,27,1],[29,31,0],[31,30,0],[31,10,0],[30,32,0],[32,33,0],[34,35,0],[37,26,0],[37,38,0],[38,39,0],[40,27,1],[41,6,0],[42,43,0],[43,46,0],[43,44,0],[45,3,0],[46,47,0],[47,48,0],[48,52,0],[52,53,0],[53,45,0],[53,54,0],[53,44,0],[49,48,1],[50,48,1],[51,50,1],[55,8,1],[56,27,1],[57,48,1],[10,58,0],[58,59,0],[58,16,0],[59,22,0]],"w":4532,"h":3204};
+const WF = {"n":[["Manual trigger","trig","manualTrigger",0,1744],["RSS Read","src","rssFeedRead",592,1232],["Filter","logic","filter",1728,1632],["Limit","logic","limit",2176,1632],["RSS Read1","src","rssFeedRead",592,1360],["RSS Read2","src","rssFeedRead",592,1488],["Merge","logic","merge",1152,1536],["Code in JavaScript","code","code",1504,1632],["Basic LLM Chain","ai","chainLlm",2624,1632],["Structured Output Parser","ai","outputParserStructured",2768,2160],["Code in JavaScript1","code","code",3600,1632],["Schedule Trigger","trig","scheduleTrigger",0,1616],["RSS Read7","src","rssFeedRead",704,1744],["Wait","logic","wait",480,1744],["Telegram UA","out","telegram",4256,1632],["Sort","logic","sort",2400,1632],["Execute Command1","data","executeCommand",3824,1632],["Read/Write Files from Disk","data","readWriteFile",4064,1632],["Google Gemini Chat Model","ai","lmChatGoogleGemini",2624,2160],["Groq Chat Model","ai","lmChatGroq",2032,2192],["RSS Read8","src","rssFeedRead",592,1872],["If row does not exist","data","dataTable",1952,1632],["Insert row","data","dataTable",4432,1632],["RSS Read4","src","rssFeedRead",592,2000],["RSS Read5","src","rssFeedRead",592,2128],["Wait1","logic","wait",592,1744],["Longform?","logic","if",3264,1616],["Translate","ai","chainLlm",3232,2048],["Structured Output Parser1","ai","outputParserStructured",3376,2272],["Code in JavaScript2","code","code",3600,2048],["Telegraph","out","httpRequest",4064,2032],["QA?","logic","if",3824,2048],["Telegram Longform","out","telegram",4256,2032],["Insert row1","data","dataTable",4432,2032],["Звіт","code","code",1616,2400],["Telegram Звіт","out","telegram",1856,2400],["Get published","data","dataTable",1520,0],["Filter1","logic","if",3024,1632],["Модель відповіла?","logic","if",2960,1872],["Mark seen","data","dataTable",2960,2048],["Google Gemini Chat Model1","ai","lmChatGoogleGemini",3232,2272],["RSS Read6","src","rssFeedRead",592,2288],["Відбір","logic","limit",1808,2000],["Вартий поста?","ai","textClassifier",2032,2000],["Mark skipped","data","dataTable",2224,2240],["Повна стаття","code","code",2320,1984],["Канал","out","httpRequest",2080,2704],["Суддя: підготовка","code","code",2304,2704],["Суддя повторів","ai","chainLlm",2544,2704],["Gemini · суддя","ai","lmChatGoogleGemini",2480,2928],["Схема судді","ai","outputParserStructured",2656,2928],["Gemini · виправлення","ai","lmChatGoogleGemini",2800,3104],["Суддя: вердикт","code","code",2832,2704],["Не повтор?","logic","if",3056,2704],["Повідомити про повтор","out","telegram",3280,2880],["Gemini · запас класифікації","ai","lmChatGoogleGemini",2784,2160],["Gemini · запас перекладу","ai","lmChatGoogleGemini",3392,2272],["Gemini · запас судді","ai","lmChatGoogleGemini",2320,2928],["Є відео YouTube?","logic","if",3824,1456],["Telegram UA відео","out","telegram",4256,1456],["Коректор: вхід","code","code",3382,1808],["Коректор","ai","chainLlm",3582,1808],["Gemini · коректор","ai","lmChatGoogleGemini",3532,2008],["Gemini · запас коректора","ai","lmChatGoogleGemini",3672,2008],["Коректор: вихід","code","code",3782,1808],["X: стрічка","out","httpRequest",2552,1808],["Відео з X","code","code",4182,1808],["Є відео з X?","logic","if",3712,1288],["Telegram UA відео X","out","telegram",3992,1248],["Назад до поста","code","code",4192,1368],["Контекст з X","code","code",2712,1808],["Контролер","code","code",4382,1808],["Пост годний?","logic","if",4532,1808],["Карантин","data","dataTable",4732,1948],["Карантин: ключ","data","dataTable",4932,1948]],"e":[[0,1,0],[0,4,0],[0,5,0],[0,13,0],[0,20,0],[0,23,0],[0,24,0],[0,36,0],[0,41,0],[1,6,0],[2,21,0],[3,15,0],[4,6,0],[5,6,0],[6,7,0],[6,34,0],[7,2,0],[8,37,0],[9,8,1],[11,1,0],[11,4,0],[11,5,0],[11,13,0],[11,20,0],[11,23,0],[11,24,0],[11,36,0],[11,41,0],[12,6,0],[13,25,0],[16,17,0],[17,14,0],[18,8,1],[19,43,1],[20,6,0],[21,42,0],[14,22,0],[23,6,0],[24,6,0],[25,12,0],[26,27,0],[26,60,0],[27,29,0],[28,27,1],[29,31,0],[31,30,0],[31,10,0],[30,32,0],[32,33,0],[34,35,0],[37,26,0],[37,38,0],[38,39,0],[40,27,1],[41,6,0],[42,43,0],[43,46,0],[43,44,0],[45,3,0],[46,47,0],[47,48,0],[48,52,0],[52,53,0],[53,45,0],[53,54,0],[53,44,0],[49,48,1],[50,48,1],[51,50,1],[55,8,1],[56,27,1],[57,48,1],[58,59,0],[58,16,0],[59,22,0],[62,61,1],[63,61,1],[60,61,0],[61,64,0],[66,10,0],[67,68,0],[67,58,0],[68,22,0],[68,69,0],[69,58,0],[15,65,0],[65,70,0],[70,8,0],[64,66,0],[10,71,0],[71,72,0],[72,67,0],[72,73,0],[73,74,0]],"w":5032,"h":3204};
 const CAT_COL = { trig: "#f3ff3a", src: "#ff9a3d", logic: "#8b9bff", code: "#ff2bd6", ai: "#00e5ff", data: "#3dffa8", out: "#ffffff" };
 const CAT_ICON = { trig: "⏱", src: "RSS", logic: "◇", code: "{ }", ai: "AI", data: "▦", out: "➤" };
 const SUB = new Set(["lmChatGoogleGemini", "lmChatGroq", "outputParserStructured"]);
@@ -1521,7 +1601,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   $$("[data-t]").forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  renderFilms(); renderCmds(); renderLayers(); renderModes(); renderPipe(); renderTrainer(); renderQQ();
+  renderFilms(); renderCmds(); renderLayers(); renderModes(); renderPipe(); renderTrainer(); renderQQ(); renderEco();
   if (!term.length) idleTerm(); else { term.length = 0; [...built].forEach(i => log(t("logs")[i])); }
   rulerMarks(); placePh();
   const em = $(".hero h1 em"); if (em) { em.classList.add("glitch"); em.dataset.text = em.textContent; }
