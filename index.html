@@ -660,6 +660,79 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 @media (max-width: 960px) { .pub { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .tg-post { grid-template-columns: 110px minmax(0, 1fr); } .tg-post img { width: 110px; } }
 
+
+/* ===== ПК + Deck ===== */
+.duo-dev { display: grid; grid-template-columns: minmax(0, 1.55fr) 90px minmax(0, 1fr); gap: 18px; align-items: center; margin: 10px 0 56px; }
+.dev { margin: 0; display: grid; gap: 12px; justify-items: center; min-width: 0; }
+.dev figcaption { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; font: 400 12px/1.3 var(--f-mono); color: var(--mute); }
+.dev figcaption b { color: var(--ink); font: 700 14px/1.2 var(--f-display); }
+.pc-frame { width: 100%; padding: 10px 10px 14px; background: linear-gradient(180deg, #1a1f2b, #0b0e14); border-radius: 14px; box-shadow: 0 0 0 1px #2a3348, 0 40px 90px -30px #ff2bd666, inset 0 1px 0 #ffffff14; }
+.pc-frame .dev-scr { border-radius: 6px; }
+.pc-stand { width: 22%; height: 26px; margin-top: -12px; background: linear-gradient(180deg, #151a24, #0a0c12); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.dev-scr { position: relative; overflow: hidden; box-shadow: none; background: #05060a; cursor: zoom-in; }
+.dev-scr img { width: 100%; display: block; transition: opacity .35s; }
+.dev-scr img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.dev-scr img.off { opacity: 0; }
+.deck-body { width: 100%; display: grid; grid-template-columns: 13% minmax(0, 1fr) 13%; align-items: center; gap: 8px; padding: 14px 10px; background: linear-gradient(180deg, #232733, #10131a); border-radius: 46px; box-shadow: 0 0 0 1px #2f3546, 0 40px 90px -30px #00e5ff66, inset 0 1px 0 #ffffff1a; }
+.deck-body .dev-scr { border-radius: 6px; aspect-ratio: 16 / 10; }
+.deck-body .dev-scr img:first-child { height: 100%; object-fit: cover; }
+.stick { justify-self: center; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4152, #12151c 70%); box-shadow: 0 0 0 3px #0b0d12, 0 6px 14px #0008; }
+.deck-tabs { display: inline-flex; gap: 4px; }
+.deck-tabs button { border: 1px solid var(--edge); background: transparent; color: var(--mute); font: 600 11px/1 var(--f-mono); padding: 6px 9px; cursor: pointer; }
+.deck-tabs button.on { background: var(--neon); color: #05060a; border-color: var(--neon); }
+.sync { display: grid; justify-items: center; gap: 6px; }
+.sync b { font: 700 11px/1 var(--f-mono); letter-spacing: .2em; color: var(--magenta); text-shadow: 0 0 10px var(--magenta); }
+.sync .mono { color: var(--neon); }
+.sync-line { position: relative; width: 100%; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--neon)); box-shadow: 0 0 10px var(--magenta); overflow: visible; }
+.sync-line i { position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 10px var(--volt); animation: syncgo 1.6s linear infinite; }
+.sync-line i:nth-child(2) { animation-delay: -.53s; animation-direction: reverse; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+.sync-line i:nth-child(3) { animation-delay: -1.06s; }
+@keyframes syncgo { from { left: -4px; } to { left: calc(100% - 4px); } }
+.inside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 64px; }
+.in-card { position: relative; padding: 20px 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--edge); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: box-shadow .25s, transform .25s; }
+.in-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--neon)); opacity: .6; transition: opacity .25s; }
+.in-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--neon), 0 20px 50px -24px var(--neon); }
+.in-card:hover::before { opacity: 1; box-shadow: 0 0 12px var(--magenta); }
+.in-card h3 { margin: 0; font: 800 20px/1.1 var(--f-display); }
+.in-card .mono { display: block; margin: 4px 0 12px; color: var(--neon); }
+.in-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.in-card li { position: relative; padding-left: 14px; font-size: 14px; color: #c4cbd8; }
+.in-card li::before { content: "›"; position: absolute; left: 0; color: var(--magenta); }
+@media (max-width: 1100px) { .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .duo-dev { grid-template-columns: minmax(0, 1fr); } .sync { transform: rotate(90deg); width: 80px; justify-self: center; } }
+@media (max-width: 560px) { .inside { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ===== паблик v2: телефон з живою стрічкою ===== */
+.pub { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.phone { position: relative; width: 100%; max-width: 380px; justify-self: center; padding: 14px 12px 12px; background: linear-gradient(180deg, #1c2230, #0b0e14); border-radius: 42px; box-shadow: 0 0 0 1px #2f3646, 0 0 0 7px #0a0c11, 0 0 0 8px #2f3646, 0 50px 100px -30px #2aa3ef66; }
+.ph-notch { width: 34%; height: 22px; margin: 0 auto 8px; background: #05060a; border-radius: 0 0 14px 14px; }
+.phone .tg-head { padding: 8px 10px 10px; border-bottom: 1px solid #ffffff12; background: #17212b; border-radius: 18px 18px 0 0; }
+.tg-view { height: 520px; overflow: hidden; background: #0e1621 radial-gradient(#ffffff08 1px, transparent 1.2px) 0 0 / 18px 18px; -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
+.phone .tg-list { display: grid; gap: 10px; padding: 10px; max-height: none; overflow: visible; background: none; animation: tgscroll 40s linear infinite; }
+.phone:hover .tg-list { animation-play-state: paused; }
+@keyframes tgscroll { to { transform: translateY(-50%); } }
+.tg-gap { height: 0; }
+.phone .tg-post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 0 10px; border-radius: 14px 14px 14px 4px; background: #182533; }
+.phone .tg-post img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; min-height: 0; }
+.phone .tg-post b, .phone .tg-post span, .phone .tg-post time { padding: 0 12px; }
+.phone .tg-post time { justify-self: end; }
+.tg-open { display: block; margin-top: 10px; padding: 12px; text-align: center; border-radius: 0 0 18px 18px; background: #2aa3ef; color: #fff; text-decoration: none; font: 700 13px/1 var(--f-display); }
+.tg-open:hover { background: var(--neon); color: #05060a; }
+.pub-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; counter-reset: st; }
+.pub-steps li { position: relative; padding: 16px 16px 16px 54px; background: var(--panel); box-shadow: 0 0 0 1px var(--edge); counter-increment: st; font-size: 14.5px; min-height: 74px; display: flex; align-items: center; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: box-shadow .2s; }
+.pub-steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font: 800 20px/1 var(--f-display); color: var(--magenta); text-shadow: 0 0 12px #ff2bd688; }
+.pub-steps li:hover { box-shadow: 0 0 0 1px var(--neon), 0 10px 30px -14px var(--neon); }
+@media (max-width: 960px) { .pub { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .pub-steps { grid-template-columns: minmax(0, 1fr); } .tg-view { height: 440px; } }
+@media (prefers-reduced-motion: reduce) { .phone .tg-list { animation: none; } }
+
+
+/* ===== прогрес і поява ===== */
+.progress { position: fixed; z-index: 27; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 2px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--magenta), var(--neon), var(--volt)); box-shadow: 0 0 12px var(--magenta); pointer-events: none; }
+.pop { animation: popin .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+@keyframes popin { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } }
+
 /* ===== адаптив ===== */
 @media (max-width: 760px) {
   .bar { gap: 12px; }
@@ -838,17 +911,20 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <div><span class="idx">04</span><h2 data-t="toolsH"></h2></div>
         <p data-t="toolsP"></p>
       </div>
-      <div class="vc" id="vc">
-        <div class="vc-list" id="vc-list" role="tablist"></div>
-        <div class="vc-main">
-          <div class="vc-screen" id="vc-screen"></div>
-          <div class="vc-info">
-            <h3 id="vc-h"></h3>
-            <p id="vc-p"></p>
-            <ul class="vc-feat" id="vc-feat"></ul>
-          </div>
-        </div>
+      <div class="duo-dev">
+        <figure class="dev pc">
+          <div class="pc-frame"><div class="shot dev-scr" data-capk="capShell"><img src="media/shot-shell.jpg" alt="Vitrina"></div></div>
+          <div class="pc-stand" aria-hidden="true"></div>
+          <figcaption><b>PC · Вітрина</b><span data-t="pcCap"></span></figcaption>
+        </figure>
+        <div class="sync" aria-hidden="true"><span class="sync-line"><i></i><i></i><i></i></span><b>SYNC</b><span class="mono" id="sync-ms">3 ms</span></div>
+        <figure class="dev deck">
+          <div class="deck-body"><span class="stick l"></span><div class="shot dev-scr" id="deck-scr" data-capk="capDeck"><img src="media/shot-deck-home.jpg" alt="CyberHub"><img class="off" src="media/shot-deck-kb.jpg" alt=""></div><span class="stick r"></span></div>
+          <figcaption><b>Steam Deck · CyberHub</b><span class="deck-tabs"><button type="button" class="on" data-ds="0">CyberHub</button><button type="button" data-ds="1" data-t="tabKb"></button></span></figcaption>
+        </figure>
       </div>
+      <p class="idx sat-label" data-t="insideLabel"></p>
+      <div class="inside" id="inside"></div>
 
       <div class="tool" id="tool-media">
         <div class="vis">
@@ -917,13 +993,15 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <p data-t="autoP"></p>
       </div>
       <div class="pub">
-        <div class="tgfeed">
-          <div class="tg-head"><span class="tg-ava">MR</span><div><b>Marvel Rivals News UA</b><span data-t="tgSub"></span></div><a class="btn" href="https://t.me/marvel_rivals_news_ua" target="_blank" rel="noopener" data-t="tgOpen"></a></div>
-          <div class="tg-list" id="tg-list"></div>
+        <div class="phone">
+          <div class="ph-notch" aria-hidden="true"></div>
+          <div class="tg-head"><span class="tg-ava">MR</span><div><b>Marvel Rivals News UA</b><span data-t="tgSub"></span></div></div>
+          <div class="tg-view"><div class="tg-list" id="tg-list"></div></div>
+          <a class="tg-open" href="https://t.me/marvel_rivals_news_ua" target="_blank" rel="noopener" data-t="tgOpen"></a>
         </div>
         <div class="pub-info">
           <h3 data-t="pubH"></h3>
-          <ul class="vc-feat" id="pub-feat"></ul>
+          <ol class="pub-steps" id="pub-feat"></ol>
         </div>
       </div>
       <div class="wf" id="wf">
@@ -994,6 +1072,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
   </div>
 </div>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <div class="hud" id="hud" aria-hidden="true"><span>SYS://SHOWREEL</span><span id="hud-sec"><b>SEC</b> 00</span><span id="hud-xy">X 0000 · Y 0000</span><span id="hud-t">--:--:--</span></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Viewer">
@@ -1037,7 +1116,7 @@ const T = {
     aeCap: "Try it: give the agent commands, then drag the playhead. This is a diagram of the process; client footage is not shown.",
     build: "Build all", reset: "Reset",
     toolsH: "CYBER//DECK —<br>one system on PC and Deck",
-    toolsP: "These used to be separate utilities: a desktop showcase, PC modes, a dock. Now it's one shell with an island hub, a launcher, a control panel and a voice assistant, and a Steam Deck in the same design, synced with the PC. Pick a module on the left.",
+    toolsP: "These used to be separate utilities: a desktop showcase, PC modes, a dock. Now it's one shell with an island hub, a launcher, a control panel and a voice assistant, and a Steam Deck in the same design, synced with the PC.",
     tabBg: "Remove background", tabVoice: "Change voice",
     mediaH: "A media tool instead of online services",
     mediaP1: "One local app instead of ElevenLabs, remove.bg, converters and compressors: compress, trim, remove backgrounds, upscale, slow motion, denoise, change voices, transcribe, batch downloads, split audio from video and import straight into After Effects.",
@@ -1134,7 +1213,11 @@ const T = {
     tgSub: "Ukrainian-language channel · run by a bot",
     tgOpen: "Open the channel ↗",
     pubH: "What the bot does",
-    pubFeat: ["Collects news from 8 feeds and sites every few hours", "An AI classifier decides whether a story is worth a post", "A duplicate judge checks against what's already published", "Rewrites and translates into Ukrainian with one headline style and emoji", "Long reads go to Telegraph, YouTube videos get their own post", "Lays out a branded image with a badge and watermark", "Backup Gemini models take over if the main one fails", "Two satellite bots: an X feed and esports results"]
+    pubFeat: ["Collects news from 8 feeds and sites every few hours", "An AI classifier decides whether a story is worth a post", "A duplicate judge checks against what's already published", "Rewrites and translates into Ukrainian with one headline style and emoji", "Long reads go to Telegraph, YouTube videos get their own post", "Lays out a branded image with a badge and watermark", "Backup Gemini models take over if the main one fails", "Two satellite bots: an X feed and esports results"],
+    pcCap: "live screenshot · style C",
+    insideLabel: "Inside the system",
+    capShell: "Vitrina · desktop",
+    inside: [["Island", "hub at the top of the screen", ["Tabs QQ, Day, Agents, Music, Control, System", "Live Claude Code status", "Hides in games, notifications come as a summary after"]], ["Control panel", "PC modes live here now", ["Editing, Gaming, Watching, Restore all in one tap", "Sound, mixer, brightness of both monitors, HDR", "Live hardware: GPU, VRAM, CPU, RAM"]], ["Launcher and dock", "games and apps", ["Games from every store in one library", "Dock with magnification and smart hide", "Ctrl+Alt+D brings Vitrina over every window"]], ["CYBER PAD", "the Deck as a PC remote", ["Gamepad and UA/EN keyboard for the PC", "Apps, media, AE and Claude Code hotkeys", "Third screen, wake the PC, send files"]]],
   },
   uk: {
     tag: "Графіка · Моушн · Вайбкодинг — 2026",
@@ -1159,7 +1242,7 @@ const T = {
     aeCap: "Спробуйте: дайте агенту команди, потім потягніть плейхед. Це схема процесу; кадри клієнтських роликів не показую.",
     build: "Зібрати все", reset: "Скинути",
     toolsH: "CYBER//DECK —<br>одна система на ПК і Deck",
-    toolsP: "Колись це були окремі утиліти: вітрина робочого столу, режими ПК, док. Тепер це одна оболонка з островом-хабом, лаунчером, пультом і голосовим асистентом, а Steam Deck — у тому ж дизайні й синхронізований з ПК. Оберіть модуль ліворуч.",
+    toolsP: "Колись це були окремі утиліти: вітрина робочого столу, режими ПК, док. Тепер це одна оболонка з островом-хабом, лаунчером, пультом і голосовим асистентом, а Steam Deck — у тому ж дизайні й синхронізований з ПК.",
     tabBg: "Прибрати фон", tabVoice: "Змінити голос",
     mediaH: "Медіаінструмент замість онлайн-сервісів",
     mediaP1: "Один локальний застосунок замість ElevenLabs, remove.bg, конвертерів і компресорів: стиснення, обрізка, видалення фону, апскейл, слоумо, шумодав, зміна голосу, розшифровка, пакетне завантаження, звук окремо від відео й імпорт одразу в After Effects.",
@@ -1256,7 +1339,11 @@ const T = {
     tgSub: "україномовний канал · веде бот",
     tgOpen: "Відкрити канал ↗",
     pubH: "Що робить бот",
-    pubFeat: ["Збирає новини з 8 стрічок і сайтів кожні кілька годин", "AI-класифікатор вирішує, чи «варта новина поста»", "Суддя повторів звіряє з уже опублікованим, щоб не було дублів", "Переписує й перекладає українською, тримає єдиний стиль заголовків з емодзі", "Довгі матеріали йдуть лонгрідом у Telegraph, відео з YouTube — окремим постом", "Верстає брендовану картинку з плашкою й водяним знаком", "Запасні моделі Gemini підхоплюють, якщо основна впала", "Ще два супутні боти: X-стрічка й результати кіберспорту"]
+    pubFeat: ["Збирає новини з 8 стрічок і сайтів кожні кілька годин", "AI-класифікатор вирішує, чи «варта новина поста»", "Суддя повторів звіряє з уже опублікованим, щоб не було дублів", "Переписує й перекладає українською, тримає єдиний стиль заголовків з емодзі", "Довгі матеріали йдуть лонгрідом у Telegraph, відео з YouTube — окремим постом", "Верстає брендовану картинку з плашкою й водяним знаком", "Запасні моделі Gemini підхоплюють, якщо основна впала", "Ще два супутні боти: X-стрічка й результати кіберспорту"],
+    pcCap: "живий знімок · стиль C",
+    insideLabel: "Всередині системи",
+    capShell: "Вітрина · робочий стіл",
+    inside: [["Острів", "хаб угорі екрана", ["Вкладки QQ, День, Агенти, Музика, Пульт, Система", "Статуси Claude Code наживо", "У грі ховається, сповіщення — зведенням після"]], ["Пульт", "режими ПК тепер тут", ["Монтаж, Ігри, Перегляд, Повернути все — один дотик", "Звук, мікшер, яскравість обох моніторів, HDR", "Залізо наживо: GPU, VRAM, CPU, RAM"]], ["Лаунчер і док", "ігри й програми", ["Ігри з усіх магазинів в одній бібліотеці", "Док зі збільшенням і розумним хованням", "Ctrl+Alt+D — Вітрина поверх усіх вікон"]], ["CYBER PAD", "Deck як пульт ПК", ["Геймпад і клавіатура UA/EN для ПК", "Програми, медіа, гарячі клавіші AE і Claude Code", "Третій екран, пробудження ПК, файли"]]],
   }
 };
 
@@ -1456,52 +1543,36 @@ $("#qq-log").addEventListener("click", e => { const bt = e.target.closest(".qq-b
 (function qqClock() { const el = $("#qq-clock"); if (el) el.textContent = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); setTimeout(qqClock, 30000); })();
 
 
-/* ---------- CYBER//DECK: консоль модулів ---------- */
-const VC = [
-  { k: "vitrina", tag: "PC", shots: ["shot-shell.jpg"] },
-  { k: "launcher", tag: "PC", shots: ["v-launcher.jpg"] },
-  { k: "dock", tag: "PC", live: "media/proto/dock.html", shots: ["v-dock.jpg"] },
-  { k: "island", tag: "PC", shots: ["v-pult.jpg"] },
-  { k: "pult", tag: "PC", shots: ["v-pultlive.jpg"] },
-  { k: "stack", tag: "PC", shots: ["v-stack.jpg"] },
-  { k: "tray", tag: "PC", shots: ["v-tray.jpg", "v-prefs.jpg"] },
-  { k: "deck", tag: "DECK", shots: ["shot-deck-home.jpg", "shot-deck-kb.jpg"] },
-];
-let vcCur = 0, vcShot = 0;
+/* ---------- CYBER//DECK: ПК + Deck і що всередині ---------- */
 function renderEco() {
-  const m = t("vc");
-  $("#vc-list").innerHTML = VC.map((v, i) => `<button type="button" class="vc-i${i === vcCur ? " on" : ""}" role="tab" aria-selected="${i === vcCur}" id="vc-${v.k}" data-i="${i}"><span class="vc-tag">${v.tag}</span><b>${m[v.k][0]}</b><span>${m[v.k][1]}</span></button>`).join("");
-  showVc(vcCur, true);
+  $("#inside").innerHTML = t("inside").map(([h, sub, list]) => `<article class="in-card"><h3>${h}</h3><span class="mono">${sub}</span><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></article>`).join("");
   $("#crm-facets").innerHTML = t("crmFacets").map(x => `<i>${x}</i>`).join("");
 }
-function showVc(i, keepShot) {
-  vcCur = i; if (!keepShot) vcShot = 0;
-  const v = VC[i], m = t("vc")[v.k];
-  $$("#vc-list .vc-i").forEach((b, n) => { b.classList.toggle("on", n === i); b.setAttribute("aria-selected", n === i); });
-  const scr = $("#vc-screen");
-  const thumbs = v.shots.length > 1 ? `<div class="vc-thumbs">${v.shots.map((x, n) => `<button type="button" class="${n === vcShot ? "on" : ""}" data-s="${n}"><img src="media/${x}" alt=""></button>`).join("")}</div>` : "";
-  scr.className = "vc-screen" + (v.live ? " live" : "");
-  scr.innerHTML = (v.live
-    ? `<iframe src="${v.live}" title="${m[0]}" loading="lazy"></iframe><span class="vc-badge">${t("vcLive")}</span>`
-    : `<div class="shot vc-shot" data-capk="vcCap"><img src="media/${v.shots[vcShot]}" alt="${m[0]}"></div>`) + thumbs;
-  $("#vc-h").textContent = m[0];
-  $("#vc-p").textContent = m[2];
-  $("#vc-feat").innerHTML = m[3].map(x => `<li>${x}</li>`).join("");
-  scr.classList.remove("swap"); void scr.offsetWidth; scr.classList.add("swap");
-}
-$("#vc-list").addEventListener("click", e => { const b = e.target.closest(".vc-i"); if (b) { showVc(+b.dataset.i); sfx("tick"); } });
-$("#vc-list").addEventListener("keydown", e => {
-  if (!/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault();
-  const n = (vcCur + (/Down|Right/.test(e.key) ? 1 : -1) + VC.length) % VC.length; showVc(n); $(`#vc-list [data-i="${n}"]`).focus();
-});
-$("#vc-screen").addEventListener("click", e => { const b = e.target.closest(".vc-thumbs button"); if (b) { e.stopPropagation(); vcShot = +b.dataset.s; showVc(vcCur, true); } }, true);
-
+$$(".deck-tabs button").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  $$(".deck-tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $$("#deck-scr img").forEach((im, k) => im.classList.toggle("off", k !== +b.dataset.ds)); sfx("tick");
+}));
+setInterval(() => { const el = $("#sync-ms"); if (el) el.textContent = `${2 + Math.floor(Math.random() * 4)} ms`; }, 1800);
 
 /* ---------- паблик: справжні пости каналу ---------- */
 function renderTg() {
-  $("#tg-list").innerHTML = TG.map(([id, title, body, date]) => `<a class="tg-post" href="https://t.me/marvel_rivals_news_ua/${id}" target="_blank" rel="noopener"><img src="media/tg-${id}.jpg" alt="" loading="lazy"><div><b>${title}</b><span>${body}</span><time>${date.split("-").reverse().join(".")}</time></div></a>`).join("");
-  $("#pub-feat").innerHTML = t("pubFeat").map(x => `<li>${x}</li>`).join("");
+  const posts = TG.map(([id, title, body, date]) => `<a class="tg-post" href="https://t.me/marvel_rivals_news_ua/${id}" target="_blank" rel="noopener"><img src="media/tg-${id}.jpg" alt="" loading="lazy"><b>${title}</b><span>${body}</span><time>${date.split("-").reverse().join(".")}</time></a>`).join("");
+  $("#tg-list").innerHTML = posts + `<div class="tg-gap"></div>` + posts;
+  $("#pub-feat").innerHTML = t("pubFeat").map(x => `<li><span>${x}</span></li>`).join("");
 }
+
+
+/* ---------- візуал: прогрес прокрутки й поява блоків ---------- */
+(() => {
+  const bar = $("#progress");
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("pop"); ro.unobserve(e.target); } }), { threshold: .15 });
+  const watch = () => $$(".head, .tool, .in-card, .pub-steps li, .dev, .sat, .nda, .wf, .phone, .site").forEach((el, i) => { if (el.getBoundingClientRect().top > innerHeight) { el.style.setProperty("--d", `${(i % 4) * 70}ms`); ro.observe(el); } });
+  setTimeout(watch, 300);
+})();
 
 /* картки дисциплін у шапці: одразу відкрити потрібну категорію */
 $$("[data-jump]").forEach(a => a.addEventListener("click", () => { filter = a.dataset.jump; expanded = false; renderFilms(); }));
