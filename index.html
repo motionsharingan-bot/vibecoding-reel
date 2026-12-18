@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vibe-coding showreel</title>
-<meta name="description" content="Motion written in code, After Effects driven by an AI agent, tools, websites and automation. EN / UK.">
+<meta name="description" content="Graphic, motion and vibe-coding design: product films, logo animation, After Effects with AI agents, a local voice assistant, tools and automation. EN / UK.">
+<meta name="claude:search" content="Interactive cyberpunk showreel portfolio of a graphic and motion designer who builds with AI agents. Watch product films, app promos and logo animations by category, try live demos of an After Effects agent, a local voice assistant, desktop tools and an n8n news bot. Dark neon HUD style, English and Ukrainian.">
 <meta name="theme-color" content="#05060a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vibe-coding showreel">
-<meta property="og:description" content="Motion written in code, After Effects driven by an AI agent, tools, websites and automation. EN / UK.">
+<meta property="og:description" content="Graphic, motion and vibe-coding design: product films, logo animation, After Effects with AI agents, a local voice assistant, tools and automation. EN / UK.">
 <meta property="og:image" content="https://motionsharingan-bot.github.io/vibecoding-reel/media/og.jpg">
 <meta property="og:url" content="https://motionsharingan-bot.github.io/vibecoding-reel/">
 <meta name="twitter:card" content="summary_large_image">
@@ -96,7 +97,7 @@ section.s { padding-block: 120px 0; }
 .filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .films { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; }
 .films figure { grid-column: span 2; }
-.films figure.w { grid-column: span 5; }
+.films figure.w { grid-column: span 4; }
 figure { margin: 0; min-width: 0; }
 .films button.f { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; border-radius: 4px; overflow: hidden; }
 .films video { width: 100%; object-fit: cover; background: var(--paper-2); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -161,7 +162,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .tabs .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .shot { border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -30px #0e0f1166, 0 0 0 1px #0e0f1114; background: var(--paper-2); position: relative; }
 .shot img { width: 100%; transition: opacity .35s; }
-.shot img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; }
+.shot img + img { position: absolute; inset: 0; height: 100%; object-fit: contain; object-position: center; background: #05060a; }
+.shot img.off { pointer-events: none; }
 .shot img.off { opacity: 0; }
 .tilt { transition: transform .2s ease-out; transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
@@ -471,6 +473,63 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 .sat p { margin: 0 0 12px; color: var(--mute); font-size: 15px; }
 @media (max-width: 760px) { .sats { grid-template-columns: minmax(0, 1fr); } .wf-log { text-align: left; } .wf-hint { display: none; } .wf-stage { height: 420px; } }
 
+/* ===== шапка: дисципліни й кнопка шоурилу ===== */
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.big { font-size: 14px; padding: 16px 26px; }
+.disc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+.dc { display: grid; gap: 6px; padding: 18px 20px; text-decoration: none; background: var(--panel); box-shadow: 0 0 0 1px var(--edge), inset 0 3px 0 var(--c); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: box-shadow .2s, transform .2s; }
+.dc b { font: 800 clamp(20px, 2.2vw, 28px)/1.05 var(--f-display); letter-spacing: -.02em; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.dc span { font: 400 12px/1.4 var(--f-mono); color: var(--mute); }
+.dc:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--c), 0 0 40px -12px var(--c), inset 0 3px 0 var(--c); }
+
+/* шоурил: категорії, «ще», повні версії */
+.reel-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.filters .btn em { font-style: normal; color: var(--magenta); margin-left: 4px; }
+.filters .btn[aria-pressed="true"] em { color: #05060a; }
+.films { grid-auto-flow: dense; }
+.more-row { display: flex; justify-content: center; margin-top: 22px; }
+.more-row .btn { min-width: 240px; justify-content: center; }
+.films .play { opacity: .9; }
+.lb.reeling .lb-fig figcaption::before { content: "● SHOWREEL  "; color: var(--signal); }
+
+/* QQ */
+.qq { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: start; }
+.qq-demo { display: grid; gap: 14px; }
+.qq-island { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; padding: 26px 28px; min-height: 190px; background: radial-gradient(400px 200px at 15% 50%, #ff2bd61f, transparent 70%), var(--panel); box-shadow: 0 0 0 1px var(--edge), 0 0 60px -20px #ff2bd688; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.qq-orb { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 4px; background: radial-gradient(circle at 35% 30%, #ff9df0, var(--magenta) 45%, #3a0a52 100%); box-shadow: 0 0 40px #ff2bd666, inset 0 0 20px #ffffff33; transition: box-shadow .3s, transform .3s; }
+.qq-orb i { width: 5px; height: 10px; border-radius: 3px; background: #fff; opacity: .9; }
+.qq-orb.listen { box-shadow: 0 0 70px #00e5ffaa, inset 0 0 20px #ffffff55; background: radial-gradient(circle at 35% 30%, #b4fbff, var(--neon) 45%, #06324a 100%); }
+.qq-orb.listen i { animation: bar .5s ease-in-out infinite alternate; }
+.qq-orb.listen i:nth-child(2n) { animation-delay: -.2s; } .qq-orb.listen i:nth-child(3n) { animation-delay: -.35s; }
+.qq-orb.think { animation: pulseorb 0.8s ease-in-out infinite; }
+.qq-orb.speak i { animation: bar .3s ease-in-out infinite alternate; }
+.qq-orb.speak i:nth-child(2n) { animation-delay: -.15s; }
+@keyframes bar { from { height: 8px } to { height: 44px } }
+@keyframes pulseorb { 50% { transform: scale(1.08); box-shadow: 0 0 80px #ff2bd6aa } }
+.qq-io { min-width: 0; display: grid; gap: 10px; }
+.qq-you { margin: 0; font: 600 clamp(18px, 2vw, 24px)/1.25 var(--f-display); color: var(--ink); min-height: 1.25em; }
+.qq-you:not(:empty)::before { content: "“"; color: var(--neon); }
+.qq-you:not(:empty)::after { content: "”"; color: var(--neon); }
+.qq-ans { margin: 0; color: var(--volt); font-size: 16px; min-height: 1.5em; }
+.qq-tool { font: 400 12px/1.4 var(--f-mono); color: var(--neon); background: #00e5ff12; box-shadow: inset 3px 0 0 var(--neon); padding: 7px 10px; justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
+.qq-tool span { color: var(--magenta); }
+.qq-btns { display: inline-flex; gap: 8px; margin-left: 12px; vertical-align: middle; }
+.qq-btns .btn { padding: 6px 12px; font-size: 11px; }
+.qq-btns .ok { color: var(--ok); font-style: normal; font-weight: 700; }
+.qq-cmds { display: flex; flex-wrap: wrap; gap: 8px; }
+.qq-cmds .chip { font-family: var(--f-display); font-size: 14px; }
+.qq-cmds .chip.on { border-color: var(--magenta); color: var(--magenta); }
+.qq-try { margin: 6px 0 0; }
+.qq-pipe { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: q; }
+.qq-pipe li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--edge); counter-increment: q; }
+.qq-pipe li::before { content: counter(q, decimal-leading-zero); grid-row: span 2; font: 600 12px/1.6 var(--f-mono); color: var(--magenta); }
+.qq-pipe li b { font: 700 16px/1.2 var(--f-display); }
+.qq-pipe li span { color: var(--mute); font-size: 14px; }
+.qq-pipe li.qq-note { display: block; color: var(--neon); font: 400 12px/1.5 var(--f-mono); }
+.qq-pipe li.qq-note::before { content: none; }
+@media (max-width: 960px) { .qq { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .disc { grid-template-columns: minmax(0, 1fr); margin-top: 24px; } .qq-island { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 20px; } .qq-orb { width: 72px; height: 72px; } }
+
 /* ===== адаптив ===== */
 @media (max-width: 760px) {
   .bar { gap: 12px; }
@@ -532,7 +591,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
     <header class="bar" id="top">
       <span class="mono" data-t="tag"></span>
       <nav aria-label="Sections">
-        <a href="#motion" data-t="navMotion"></a><a href="#ae">After Effects</a><a href="#tools" data-t="navTools"></a><a href="#sites" data-t="navSites"></a><a href="#auto" data-t="navAuto"></a><a href="#crm">CRM</a>
+        <a href="#motion" data-t="navMotion"></a><a href="#ae">After Effects</a><a href="#qq">QQ</a><a href="#tools" data-t="navTools"></a><a href="#sites" data-t="navSites"></a><a href="#auto" data-t="navAuto"></a><a href="#crm">CRM</a>
       </nav>
       <span class="ctl">
         <span class="tools-bar"><button class="ibtn" type="button" id="open-pal" aria-label="Command line" title="/ · Ctrl+K">&gt;_</button><button class="ibtn" type="button" id="sfx-t" aria-pressed="false" title="Sound">SFX</button></span>
@@ -541,7 +600,17 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
     </header>
     <div class="hero">
       <h1 data-t="h1"></h1>
-      <div class="sub"><p data-t="lede"></p></div>
+      <div class="sub">
+        <p data-t="lede"></p>
+        <div class="hero-cta">
+          <button class="btn solid big" type="button" id="play-reel" data-play-reel="all" data-t="playReel"></button>
+        </div>
+      </div>
+      <div class="disc" role="list">
+        <a class="dc" role="listitem" href="#motion" data-jump="logo" style="--c:var(--volt)"><b data-t="d1"></b><span data-t="d1s"></span></a>
+        <a class="dc" role="listitem" href="#motion" data-jump="prod" style="--c:var(--neon)"><b data-t="d2"></b><span data-t="d2s"></span></a>
+        <a class="dc" role="listitem" href="#ae" style="--c:var(--magenta)"><b data-t="d3"></b><span data-t="d3s"></span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -558,12 +627,12 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <div><span class="idx">01</span><h2 data-t="motionH"></h2></div>
         <p data-t="motionP"></p>
       </div>
-      <div class="filters" role="group" aria-label="Format">
-        <button class="btn" type="button" id="fl-all" data-f="all" aria-pressed="true" data-t="fAll"></button>
-        <button class="btn" type="button" id="fl-w" data-f="w" aria-pressed="false">16:9</button>
-        <button class="btn" type="button" id="fl-v" data-f="v" aria-pressed="false">9:16</button>
+      <div class="reel-bar">
+        <div class="filters" role="group" aria-label="Category"></div>
+        <button class="btn" type="button" id="play-cat" data-play-reel="cat" data-t="playCat"></button>
       </div>
       <div class="films" id="films"></div>
+      <div class="more-row"><button class="btn" type="button" id="films-more" hidden></button></div>
       <p class="note" data-t="motionNote"></p>
     </section>
   </div>
@@ -606,19 +675,41 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 
 <div class="g">
   <div class="in">
+    <section class="s" id="qq">
+      <div class="head">
+        <div><span class="idx">03</span><h2 data-t="qqH"></h2></div>
+        <p data-t="qqP"></p>
+      </div>
+      <div class="qq">
+        <div class="qq-demo">
+          <div class="qq-island">
+            <div class="qq-orb" id="qq-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="qq-io" aria-live="polite">
+              <p class="qq-you" id="qq-you"></p>
+              <p class="qq-ans" id="qq-ans"></p>
+              <div class="qq-tool" id="qq-tool" hidden></div>
+            </div>
+          </div>
+          <p class="mono qq-try" data-t="qqTry"></p>
+          <div class="qq-cmds" id="qq-cmds"></div>
+        </div>
+        <ol class="qq-pipe" id="qq-pipe"></ol>
+      </div>
+    </section>
+
     <section class="s" id="tools">
       <div class="head">
-        <div><span class="idx">03</span><h2 data-t="toolsH"></h2></div>
+        <div><span class="idx">04</span><h2 data-t="toolsH"></h2></div>
         <p data-t="toolsP"></p>
       </div>
 
       <div class="tool">
         <div class="vis">
           <div class="tabs" role="group">
-            <button class="btn" type="button" id="mt-bg" data-shot="media" data-i="0" aria-pressed="true" data-t="tabBg"></button>
-            <button class="btn" type="button" id="mt-voice" data-shot="media" data-i="1" aria-pressed="false" data-t="tabVoice"></button>
+            <button class="btn" type="button" id="mt-home" data-shot="media" data-i="0" aria-pressed="true" data-t="tabAll"></button>
+            <button class="btn" type="button" id="mt-bg" data-shot="media" data-i="1" aria-pressed="false" data-t="tabBg"></button>
           </div>
-          <div class="shot tilt" data-tilt id="shot-media" data-capk="capMedia"><img src="media/shot-media.jpg" alt="" loading="lazy"><img class="off" src="media/shot-media-voice.jpg" alt="" loading="lazy"></div>
+          <div class="shot tilt" data-tilt id="shot-media" data-capk="capMedia"><img src="media/shot-media-home.jpg" alt="" loading="lazy"><img class="off" src="media/shot-media.jpg" alt="" loading="lazy"></div>
         </div>
         <div>
           <h3 data-t="mediaH"></h3>
@@ -632,9 +723,11 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
         <div class="vis">
           <div class="tabs" role="group">
             <button class="btn" type="button" id="sh-home" data-shot="shell" data-i="0" aria-pressed="true" data-t="tabHome"></button>
-            <button class="btn" type="button" id="sh-lp" data-shot="shell" data-i="1" aria-pressed="false">Launchpad</button>
+            <button class="btn" type="button" id="sh-cc" data-shot="shell" data-i="1" aria-pressed="false" data-t="tabCC"></button>
+            <button class="btn" type="button" id="sh-dock" data-shot="shell" data-i="2" aria-pressed="false" data-t="tabDock"></button>
+            <button class="btn" type="button" id="sh-lp" data-shot="shell" data-i="3" aria-pressed="false">Launchpad</button>
           </div>
-          <div class="shot tilt" data-tilt id="shot-shell" data-capk="capShell"><img src="media/shot-shell.jpg" alt="" loading="lazy"><img class="off" src="media/shot-launchpad.jpg" alt="" loading="lazy"></div>
+          <div class="shot tilt" data-tilt id="shot-shell" data-capk="capShell"><img src="media/shot-shell.jpg" alt="" loading="lazy"><img class="off" src="media/shot-cc.jpg" alt="" loading="lazy"><img class="off" src="media/shot-dock.jpg" alt="" loading="lazy"><img class="off" src="media/shot-launchpad.jpg" alt="" loading="lazy"></div>
         </div>
         <div>
           <h3 data-t="shellH"></h3>
@@ -670,11 +763,16 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
           <span class="mono">C# · Win32</span>
         </div>
       </div>
+      <p class="idx sat-label" data-t="alsoLabel"></p>
+      <div class="sats">
+        <article class="sat"><h3 data-t="also1H"></h3><p data-t="also1P"></p><span class="mono">Node.js · Lua · PowerShell</span></article>
+        <article class="sat"><h3 data-t="also2H"></h3><p data-t="also2P"></p><span class="mono">Python · PowerShell</span></article>
+      </div>
     </section>
 
     <section class="s" id="sites">
       <div class="head">
-        <div><span class="idx">04</span><h2 data-t="sitesH"></h2></div>
+        <div><span class="idx">05</span><h2 data-t="sitesH"></h2></div>
         <p data-t="sitesP"></p>
       </div>
       <div class="sites">
@@ -703,7 +801,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 
     <section class="s" id="auto">
       <div class="head">
-        <div><span class="idx">05</span><h2 data-t="autoH"></h2></div>
+        <div><span class="idx">06</span><h2 data-t="autoH"></h2></div>
         <p data-t="autoP"></p>
       </div>
       <div class="wf" id="wf">
@@ -739,7 +837,7 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 
     <section class="s" id="crm">
       <div class="head">
-        <div><span class="idx">06</span><h2 data-t="crmH"></h2></div>
+        <div><span class="idx">07</span><h2 data-t="crmH"></h2></div>
         <p data-t="crmP"></p>
       </div>
       <div class="crm">
@@ -793,24 +891,24 @@ body.glitching .g, body.glitching .reel, body.glitching .stage { animation: page
 <script>
 const T = {
   en: {
-    tag: "Showreel · vibe coding · 2026",
+    tag: "Graphic · Motion · Vibe coding — 2026",
     navMotion: "Motion", navTools: "Tools", navSites: "Websites", navAuto: "Automation",
-    h1: "Motion and software, built with an <em>AI&#8209;agent</em>",
-    lede: "I'm a motion designer. I set the task, direct the agent and sign off on the result like an art director.",
-    reelHint: "Drag the reel ↔",
-    motionH: "Motion,<br>written in code",
-    motionP: "Product films and digital-product spots made without an editing app. Choreography, 3D, glass and music are code, rendered to MP4 at 60 fps. Click a film to watch it large.",
+    h1: "Graphic &amp; motion designer who builds with <em>AI&#8209;agents</em>",
+    lede: "Logos and identity, product films and ads in After Effects. Plus the tools, automations and sites I build with AI agents so the work ships faster.",
+    reelHint: "Drag the reel ↔ · click a film to watch it with sound",
+    motionH: "Showreel",
+    motionP: "Product films, app promos and logo animations. The best ones come first; the rest open on request. Click any film to watch the full version with sound.",
     fAll: "All",
-    motionNote: "HyperFrames & Remotion · GSAP · Three.js · the score is composed in code on the same cut points as the picture, so sound drives the edit.",
+    motionNote: "After Effects · HyperFrames · Remotion · GSAP · Three.js · Blender. In the code-made films the score is composed on the same cut points as the picture.",
     watch: "Watch",
     aeIdx: "02 · key case",
     aeH: "After Effects,<br>driven by an agent",
-    aeP: "The agent builds an ad inside my AE project: lays out layers, adds captions, sound and masks. I review, give notes in plain words and approve.",
+    aeP: "The agent builds ads inside my AE project: lays out layers, adds captions, sound, masks and effects from my preset library. I direct, review and approve.",
     f1b: "Own JSX library.", f1: "Eased animation, rigs, markers, footage import, text and sound. The agent calls it through MCP.",
     f2b: "Editing from speech.", f2: "The voice-over is transcribed, the cut is planned from it, captions appear word by word, sounds land on the beats.",
     f3b: "Neural nets in the pipeline.", f3: "The actor is cut out without a green screen, tricky masks are built frame by frame.",
-    f4b: "Safe by design.", f4: "The agent only touches a working copy. I start the render.",
-    aeRes: "Result: ads approved by the client. The retention techniques became a template for the next ones.",
+    f4b: "A crew of agents.", f4: "ChatGPT drafts the storyboard, Claude builds in AE, handoff goes through a shared folder. The agent only touches a working copy; I start the render.",
+    aeRes: "Result: ads approved by clients and a production pipeline I reuse for every new brief.",
     viewer: "Viewer",
     aeCap: "Try it: give the agent commands, then drag the playhead. This is a diagram of the process; client footage is not shown.",
     build: "Build all", reset: "Reset",
@@ -818,11 +916,11 @@ const T = {
     toolsP: "Software for my own PC: instead of online services, extra clicks and paid utilities.",
     tabBg: "Remove background", tabVoice: "Change voice",
     mediaH: "A media tool instead of online services",
-    mediaP1: "One local app instead of ElevenLabs, remove.bg, converters and compressors: compress, trim, remove backgrounds, upscale, slow motion, denoise, change voices, transcribe.",
+    mediaP1: "One local app instead of ElevenLabs, remove.bg, converters and compressors: compress, trim, remove backgrounds, upscale, slow motion, denoise, change voices, transcribe, batch downloads, split audio from video and import straight into After Effects.",
     mediaP2: "Free and offline. Nothing keeps running after it closes, so the PC stays ready for games.",
     tabHome: "Home",
     shellH: "My own desktop shell",
-    shellP: "A transparent layer over live wallpaper: games, AE projects, quick folders. Plus a menu bar, a Dock, a Launchpad on the Win key and its own tray, macOS-style.",
+    shellP: "A transparent layer over live wallpaper with games, AE projects and quick folders. Plus a menu bar, a control center with PC modes and sound, a Dock, a Launchpad on the Win key and an island where QQ lives.",
     modesH: "PC modes in one click",
     modesP1: "Editing, gaming or watching: power plan and background apps switch on their own.",
     modesP2: "Along the way we found why the PC kept shutting down (power cuts) and added restoring open apps after a crash.",
@@ -856,7 +954,7 @@ const T = {
     crmDeny: ["ACCESS DENIED", "client data · under NDA", "decryption key: a call with me", "████████████████████"],
     end: "Happy to tell more<br>about any case.",
     close: "Close ✕",
-    cap: { prod: "Product film", story: "Story spot", digital: "Digital product", ui3d: "3D interface", site: "Website in motion" },
+    cap: {"prod": "Product film", "digital": "App & digital", "logo": "Logo animation"},
     modes: [["Editing & design", "High power · AE and Premiere first · no sleep during render"], ["Gaming", "High power · closes background apps, Chrome, Voicemod"], ["Watching", "Quiet power · screen stays on · closes launchers and Docker"]],
     cmds: ["Transcribe VO", "Word captions", "Cut out actor", "Sky mask", "SFX on markers", "Music on the beat", "Grade"],
     layers: ["Voice-over · transcript", "Captions · word by word", "Actor · no green screen", "Sky · frame-by-frame mask", "SFX · on markers", "Music · on the beat", "Grade · vignette · grain"],
@@ -873,27 +971,51 @@ const T = {
       build: "ae → build the whole composition", run: "bot → run the pipeline", decrypt: "crm → try to decrypt", reel: "play → open the showreel viewer",
       en: "lang → English", uk: "lang → Українська", sfx: "sfx → toggle interface sound", glitch: "fx → glitch the page", copy: "share → copy page link" },
     noCmd: "no such command",
-    sfxOn: "Sound on", sfxOff: "Sound off"
+    sfxOn: "Sound on", sfxOff: "Sound off",
+    playReel: "▶ Play the showreel",
+    d1: "Graphic design",
+    d1s: "logos · identity · logo animation",
+    d2: "Motion design",
+    d2s: "product films · ads · After Effects",
+    d3: "Vibe coding",
+    d3s: "agents · tools · automation",
+    cats2: {"all": "All", "prod": "Product films", "digital": "Apps & digital", "logo": "Logo & identity"},
+    showMore: "Show {n} more",
+    playCat: "▶ Play this category",
+    qqH: "QQ — my local<br>voice assistant",
+    qqP: "A personal AI that lives on my PC, not in the cloud. Wake it with a phrase or a hotkey, talk in Ukrainian or Russian, and it controls the computer, translates, remembers and hands bigger jobs to an agent.",
+    qqTry: "Try a command:",
+    qqPipe: [["Wake word", "“Hey, QQ” — sherpa-onnx on CPU"], ["Ears", "Whisper large-v3-turbo / Parakeet, local"], ["Brain", "Gemma 3 12B in Ollama, loads on demand and unloads after 5 min"], ["Hands", "tool calling: volume, media, brightness, apps, files, reminders; Goose agent asks permission with buttons"], ["Voice", "Supertonic TTS on CPU, answers phrase by phrase"], ["Memory", "work and personal profiles, shared with Claude Code and Codex over MCP"]],
+    qqNote: "Lives in the Vitrina island (Ctrl+Alt+Q). The GPU stays free for games.",
+    qqScen: [{"k": "wake", "you": "Ей, Кью-Кью", "tool": "", "ans": "Listening."}, {"k": "volume", "you": "Зроби гучність тридцять", "tool": "set_volume(30)", "ans": "Done, volume is 30%."}, {"k": "open", "you": "Відкрий Telegram", "tool": "start_menu.find(\"Telegram\")", "ans": "Found Telegram in Start.", "btn": ["Open"]}, {"k": "translate", "you": "Переклади на англійську: дякую за роботу", "tool": "translate(uk → en)", "ans": "“Thank you for the work.”"}, {"k": "render", "you": "Останній рендер", "tool": "ae.last_render()", "ans": "Opening the latest After Effects render."}, {"k": "agent", "you": "Стисни це відео для Telegram", "tool": "goose → qq-media.compress(clipboard file)", "ans": "The agent wants to compress the file.", "btn": ["Allow", "No"]}],
+    tabAll: "All tools",
+    tabCC: "Control center",
+    tabDock: "Dock",
+    alsoLabel: "Also built",
+    also1H: "Russian addons for WoW",
+    also1P: "A patcher that makes game addons speak Russian while the game itself stays in Ukrainian, plus fixes for layout and keys.",
+    also2H: "Backup of every AI chat",
+    also2P: "Snapshots and increments of all Claude Code chats, projects and skills, with one-click restore on a new PC."
   },
   uk: {
-    tag: "Шоурил · вайбкодинг · 2026",
+    tag: "Графіка · Моушн · Вайбкодинг — 2026",
     navMotion: "Моушн", navTools: "Інструменти", navSites: "Сайти", navAuto: "Автоматизація",
-    h1: "Моушн і софт, зібрані <em>з AI&#8209;агентом</em>",
-    lede: "Я моушн-дизайнер. Ставлю задачу, веду агента й приймаю результат як арт-директор.",
-    reelHint: "Тягніть стрічку ↔",
-    motionH: "Моушн,<br>написаний кодом",
-    motionP: "Продуктові фільми й ролики про digital-продукти без жодної монтажної програми. Хореографія, 3D, скло й музика — це код, що рендериться в MP4, 60 fps. Натисніть на фільм, щоб подивитися великим.",
+    h1: "Графічний і моушн-дизайнер, що будує з <em>AI&#8209;агентами</em>",
+    lede: "Логотипи й айдентика, продуктові фільми та реклама в After Effects. А ще інструменти, автоматизації й сайти, які я будую з AI-агентами, щоб робота виходила швидше.",
+    reelHint: "Тягніть стрічку ↔ · натисніть на фільм, щоб дивитися зі звуком",
+    motionH: "Шоурил",
+    motionP: "Продуктові фільми, промо застосунків і логоанімації. Найкраще — першим, решта відкривається за кнопкою. Натисніть на будь-який фільм, щоб подивитися повну версію зі звуком.",
     fAll: "Усі",
-    motionNote: "HyperFrames і Remotion · GSAP · Three.js · музика пишеться кодом на тих самих монтажних точках, що й картинка, тож звук веде монтаж.",
+    motionNote: "After Effects · HyperFrames · Remotion · GSAP · Three.js · Blender. У фільмах, зроблених кодом, музика пишеться на тих самих монтажних точках, що й картинка.",
     watch: "Дивитись",
     aeIdx: "02 · головний кейс",
     aeH: "After Effects<br>під керуванням агента",
-    aeP: "Агент збирає рекламний ролик просто в моєму проєкті AE: розкладає шари, ставить субтитри, звук і маски. Я дивлюся, правлю словами й приймаю.",
+    aeP: "Агент збирає рекламу просто в моєму проєкті AE: розкладає шари, ставить субтитри, звук, маски й ефекти з моєї бібліотеки пресетів. Я ставлю задачу, дивлюся й приймаю.",
     f1b: "Власна бібліотека JSX.", f1: "Анімація з плавністю, риги, маркери, імпорт футажу, текст і звук. Агент викликає її через MCP.",
     f2b: "Монтаж за мовленням.", f2: "Озвучку розшифровано, за нею сплановано нарізку, субтитри з'являються по словах, звуки стають на долі.",
     f3b: "Нейромережі в пайплайні.", f3: "Актора вирізано без хромакею, складні маски будуються покадрово.",
-    f4b: "Безпечно.", f4: "Агент змінює лише робочу копію. Рендер запускаю я.",
-    aeRes: "Результат: ролики, схвалені клієнтом. Прийоми утримання уваги стали шаблоном для наступних.",
+    f4b: "Команда агентів.", f4: "ChatGPT готує розкадровку, Claude збирає в AE, передача — через спільну теку. Агент змінює лише робочу копію; рендер запускаю я.",
+    aeRes: "Результат: ролики, схвалені клієнтами, і виробничий конвеєр, який я використовую для кожного нового брифу.",
     viewer: "Перегляд",
     aeCap: "Спробуйте: дайте агенту команди, потім потягніть плейхед. Це схема процесу; кадри клієнтських роликів не показую.",
     build: "Зібрати все", reset: "Скинути",
@@ -901,11 +1023,11 @@ const T = {
     toolsP: "Програми для власного ПК: замість онлайн-сервісів, зайвих кліків і платних утиліт.",
     tabBg: "Прибрати фон", tabVoice: "Змінити голос",
     mediaH: "Медіаінструмент замість онлайн-сервісів",
-    mediaP1: "Один локальний застосунок замість ElevenLabs, remove.bg, конвертерів і компресорів: стиснення, обрізка, видалення фону, апскейл, слоумо, шумодав, зміна голосу, розшифровка.",
+    mediaP1: "Один локальний застосунок замість ElevenLabs, remove.bg, конвертерів і компресорів: стиснення, обрізка, видалення фону, апскейл, слоумо, шумодав, зміна голосу, розшифровка, пакетне завантаження, звук окремо від відео й імпорт одразу в After Effects.",
     mediaP2: "Безкоштовно й без інтернету. Після закриття не лишається жодного процесу, тож ПК знову готовий до ігор.",
     tabHome: "Головна",
     shellH: "Власна оболонка робочого столу",
-    shellP: "Прозорий шар поверх живих шпалер: ігри, проєкти AE, швидкі теки. А ще рядок меню, Док, Launchpad на клавіші Win і власний трей у дусі macOS.",
+    shellP: "Прозорий шар поверх живих шпалер з іграми, проєктами AE і швидкими теками. А ще рядок меню, пункт керування з режимами ПК і звуком, Док, Launchpad на клавіші Win та острів, де живе QQ.",
     modesH: "Режими ПК в один клік",
     modesP1: "Монтаж, ігри чи перегляд: план живлення й фонові програми перемикаються самі.",
     modesP2: "Принагідно знайшли, чому ПК раптово вимикався (зникало світло), і додали відновлення відкритих програм після збою.",
@@ -939,7 +1061,7 @@ const T = {
     crmDeny: ["ДОСТУП ЗАБОРОНЕНО", "дані клієнта · під NDA", "ключ розшифрування: дзвінок зі мною", "████████████████████"],
     end: "Розповім більше<br>про будь-який кейс.",
     close: "Закрити ✕",
-    cap: { prod: "Продуктовий фільм", story: "Ролик-історія", digital: "Digital-продукт", ui3d: "Інтерфейс у 3D", site: "Сайт у ролику" },
+    cap: {"prod": "Продуктовий фільм", "digital": "Застосунок і digital", "logo": "Логоанімація"},
     modes: [["Монтаж і дизайн", "Високе живлення · AE і Premiere першими · ПК не засне під час рендеру"], ["Ігри", "Високе живлення · закриває фон, Chrome, Voicemod"], ["Перегляд", "Тихе живлення · екран не згасне · закриває лаунчери й Docker"]],
     cmds: ["Розшифрувати озвучку", "Субтитри по словах", "Вирізати актора", "Маска неба", "SFX на маркери", "Музика в біт", "Грейд"],
     layers: ["Озвучка · розшифровка", "Субтитри · по словах", "Актор · без хромакею", "Небо · покадрова маска", "SFX · на маркерах", "Музика · в біт", "Грейд · віньєтка · зерно"],
@@ -956,18 +1078,37 @@ const T = {
       build: "ae → зібрати всю композицію", run: "бот → запустити конвеєр", decrypt: "crm → спробувати розшифрувати", reel: "play → відкрити переглядач фільмів",
       en: "lang → English", uk: "lang → Українська", sfx: "sfx → увімкнути/вимкнути звук", glitch: "fx → глітч сторінки", copy: "share → скопіювати посилання" },
     noCmd: "такої команди немає",
-    sfxOn: "Звук увімкнено", sfxOff: "Звук вимкнено"
+    sfxOn: "Звук увімкнено", sfxOff: "Звук вимкнено",
+    playReel: "▶ Дивитися шоурил",
+    d1: "Графічний дизайн",
+    d1s: "логотипи · айдентика · логоанімація",
+    d2: "Моушн-дизайн",
+    d2s: "продуктові фільми · реклама · After Effects",
+    d3: "Вайбкодинг",
+    d3s: "агенти · інструменти · автоматизація",
+    cats2: {"all": "Усі", "prod": "Продуктові фільми", "digital": "Застосунки й digital", "logo": "Лого й айдентика"},
+    showMore: "Показати ще {n}",
+    playCat: "▶ Дивитися цю категорію",
+    qqH: "QQ — мій локальний<br>голосовий асистент",
+    qqP: "Персональний AI, що живе на моєму ПК, а не в хмарі. Будиться фразою або клавішею, розуміє українську й російську, керує комп'ютером, перекладає, запам'ятовує й передає більші задачі агенту.",
+    qqTry: "Спробуйте команду:",
+    qqPipe: [["Слово-пробудження", "«Ей, Кью-Кью» — sherpa-onnx на CPU"], ["Вуха", "Whisper large-v3-turbo / Parakeet, локально"], ["Мозок", "Gemma 3 12B в Ollama, вантажиться на запит і вивантажується за 5 хв"], ["Руки", "виклик інструментів: гучність, медіа, яскравість, програми, файли, нагадування; агент Goose питає дозволу кнопками"], ["Голос", "Supertonic TTS на CPU, відповідає по фразах"], ["Пам'ять", "профілі «Робоче» й «Особисте», спільні з Claude Code і Codex через MCP"]],
+    qqNote: "Живе в острові Вітрини (Ctrl+Alt+Q). Відеокарта лишається вільною для ігор.",
+    qqScen: [{"k": "wake", "you": "Ей, Кью-Кью", "tool": "", "ans": "Слухаю."}, {"k": "volume", "you": "Зроби гучність тридцять", "tool": "set_volume(30)", "ans": "Готово, гучність 30%."}, {"k": "open", "you": "Відкрий Telegram", "tool": "start_menu.find(\"Telegram\")", "ans": "Знайшла Telegram у «Пуску».", "btn": ["Відкрити"]}, {"k": "translate", "you": "Переклади на англійську: дякую за роботу", "tool": "translate(uk → en)", "ans": "«Thank you for the work.»"}, {"k": "render", "you": "Останній рендер", "tool": "ae.last_render()", "ans": "Відкриваю останній рендер з After Effects."}, {"k": "agent", "you": "Стисни це відео для Telegram", "tool": "goose → qq-media.compress(файл із буфера)", "ans": "Агент хоче стиснути файл.", "btn": ["Дозволити", "Ні"]}],
+    tabAll: "Усі інструменти",
+    tabCC: "Пункт керування",
+    tabDock: "Док",
+    alsoLabel: "Також зроблено",
+    also1H: "Російські аддони для WoW",
+    also1P: "Патчер, який перекладає ігрові аддони російською, поки сама гра лишається українською, плюс виправлення розкладки й клавіш.",
+    also2H: "Бекап усіх AI-чатів",
+    also2P: "Знімки й інкременти всіх чатів Claude Code, проєктів і скілів з відновленням на новому ПК в один клік."
   }
 };
 
-const FILMS = [
-  ["voliro", "w", "prod", "HyperFrames"], ["focus", "w", "prod", "3D"],
-  ["morrow", "v", "prod", "HyperFrames"], ["phone", "v", "prod", "3D + UI"], ["aerones", "v", "prod", "HyperFrames"], ["sunlight", "v", "prod", "60 fps"], ["evening", "v", "story", "60 fps"],
-  ["afterhours", "w", "digital", "Remotion"], ["roamline", "w", "digital", "Remotion"],
-  ["tappay", "v", "story", "60 fps"], ["energy", "v", "prod", "60 fps"], ["recycled", "v", "prod", "60 fps"], ["asset", "v", "ui3d", "60 fps"], ["treat", "v", "story", "60 fps"],
-  ["yakusha", "v", "site", "60 fps"],
-];
-const REEL = ["treat", "asset", "recycled", "energy", "tappay", "evening", "sunlight", "aerones", "phone", "morrow", "yakusha"];
+/* [id, 16:9|9:16, категорія, техніка, показувати першим, тривалість с] — генерує scripts/build-media.py з films.json */
+const FILMS = [["voliro","w","prod","HyperFrames",1,9],["morrow","v","prod","HyperFrames",1,18],["robodog","v","prod","3D + UI",1,18],["phone","v","prod","3D + UI",1,15],["focus","w","prod","3D",0,10],["aerones","v","prod","HyperFrames",0,17],["sunlight","v","prod","60 fps",0,18],["pen","v","prod","60 fps",0,15],["energy","v","prod","60 fps",0,15],["recycled","v","prod","60 fps",0,15],["asset","v","prod","3D interface",0,26],["drone","w","prod","Explainer",0,24],["afterhours","w","digital","Remotion",1,17],["roamline","w","digital","Remotion",0,8],["datefind","w","digital","App promo",1,19],["yakusha","v","digital","Website promo",0,15],["evening","v","digital","60 fps",0,15],["tappay","v","digital","60 fps",0,14],["treat","v","digital","60 fps",0,15],["barbaron","w","logo","Logo reveal",1,10],["motionlion","w","logo","Logo reveal",1,9],["blow","w","logo","Logo reveal",1,8],["greenline","w","logo","Logo reveal",0,6],["edugo","w","logo","Logo reveal",0,5],["mountainair","w","logo","Logo reveal",0,8],["paws","w","logo","Logo reveal",0,10],["skato","w","logo","Logo reveal",0,8],["topmid","w","logo","Logo reveal",0,14],["shadowspark","w","logo","Kinetic type",0,8],["loot","w","logo","Kinetic type",0,2]];
+const REEL = ["robodog", "morrow", "treat", "pen", "asset", "recycled", "energy", "tappay", "evening", "sunlight", "aerones", "phone", "yakusha"];
 const COLORS = ["#8b929b", "#e4d84c", "#a9cbc7", "#677de0", null, "#e8920d", "#a9a9ca"];
 const SPANS = [[0, 100], [3, 95], [0, 78], [0, 100], null, [1, 98], [0, 100]];
 const KEYS = [[], [], [], [], [11, 34, 58, 83], [], []];
@@ -987,18 +1128,39 @@ const t = k => T[lang][k];
 /* ---------- films ---------- */
 const vid = (id, extra = "") => `<video src="media/${id}.mp4" poster="media/${id}.jpg" muted loop playsinline preload="none" ${extra}></video>`;
 $("#track").innerHTML = (REEL.map(id => vid(id, `data-r="${id}"`)).join("")).repeat(2);
-function renderFilms() {
-  $("#films").innerHTML = FILMS.map(([id, kind, cap, tech], i) =>
-    `<figure class="${kind}" data-kind="${kind}"><button class="f" type="button" id="film-${id}" data-film="${id}" data-i="${i}">${vid(id)}<span class="play">${t("watch")} ▶</span></button>
-     <figcaption><b>${t("cap")[cap]}</b><span>${kind === "w" ? "16:9" : "9:16"} · ${tech}</span></figcaption></figure>`).join("");
-  applyFilter(); observe();
+/* шоурил: категорії, спершу найкраще, решта — за кнопкою */
+const CATS = ["all", "prod", "digital", "logo"];
+let filter = "all", expanded = false;
+const fmtDur = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const capOf = f => `${t("cap")[f[2]]} · ${f[1] === "w" ? "16:9" : "9:16"} · ${f[3]}`;
+function filmList() {
+  const l = FILMS.filter(f => filter === "all" || f[2] === filter);
+  return [...l.filter(f => f[4]), ...l.filter(f => !f[4])];
 }
-let filter = "all";
-function applyFilter() { $$("#films figure").forEach(f => f.hidden = filter !== "all" && f.dataset.kind !== filter); }
+const SHOW_FIRST = () => matchMedia("(max-width: 760px)").matches ? 6 : 10;
+function renderFilms() {
+  $(".filters").innerHTML = CATS.map(c => {
+    const n = c === "all" ? FILMS.length : FILMS.filter(f => f[2] === c).length;
+    return `<button class="btn" type="button" id="fl-${c}" data-f="${c}" aria-pressed="${c === filter}">${t("cats2")[c]} <em>${n}</em></button>`;
+  }).join("");
+  const l = filmList(), lim = expanded ? l.length : SHOW_FIRST();
+  $("#films").innerHTML = l.slice(0, lim).map(f =>
+    `<figure class="${f[1]}"><button class="f" type="button" id="film-${f[0]}" data-film="${f[0]}">${vid(f[0])}<span class="play">▶ ${t("watch")} · ${fmtDur(f[5])}</span></button>
+     <figcaption><b>${t("cap")[f[2]]}</b><span>${f[1] === "w" ? "16:9" : "9:16"} · ${f[3]}</span></figcaption></figure>`).join("");
+  const more = l.length - lim;
+  $("#films-more").hidden = more <= 0;
+  $("#films-more").textContent = t("showMore").replace("{n}", more);
+  observe();
+}
 $(".filters").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b) return;
-  filter = b.dataset.f; $$(".filters .btn").forEach(x => x.setAttribute("aria-pressed", x === b)); applyFilter();
+  filter = b.dataset.f; expanded = false; renderFilms(); sfx("tick");
 });
+$("#films-more").addEventListener("click", () => { expanded = true; renderFilms(); });
+$$("[data-play-reel]").forEach(b => b.addEventListener("click", () => {
+  const l = b.dataset.playReel === "cat" ? filmList() : [...FILMS.filter(f => f[4]), ...FILMS.filter(f => !f[4])];
+  openLb(l.map(f => ({ v: f[0], cap: capOf(f) })), 0, true);
+}));
 let io;
 function observe() {
   if (reduce || !("IntersectionObserver" in window)) return;
@@ -1009,17 +1171,22 @@ function observe() {
   $$("video").forEach(v => { if (!v.closest(".lb")) io.observe(v); });
 }
 /* ---------- переглядач: фільми й скриншоти, гортання ---------- */
-let gal = [], gi = 0, lastFocus = null;
-const filmItems = () => FILMS.filter(f => filter === "all" || f[1] === filter).map(f => ({ v: f[0], cap: `${t("cap")[f[2]]} · ${f[1] === "w" ? "16:9" : "9:16"} · ${f[3]}` }));
+let gal = [], gi = 0, lastFocus = null, reelMode = false;
+const filmItems = () => filmList().map(f => ({ v: f[0], cap: capOf(f) }));
 const shotItems = () => $$(".shot").map(s => { const img = [...s.querySelectorAll("img")].find(i => !i.classList.contains("off")); return { i: img.getAttribute("src"), cap: s.dataset.capk ? t(s.dataset.capk) : (img.alt || "") }; });
 function showLb() {
   const it = gal[gi], v = $("#lb-v"), im = $("#lb-i");
-  if (it.v) { im.hidden = true; v.hidden = false; v.poster = `media/${it.v}.jpg`; v.src = `media/${it.v}.mp4`; v.play().catch(() => {}); }
+  if (it.v) {
+    im.hidden = true; v.hidden = false; v.poster = `media/${it.v}.jpg`; v.src = `media/full/${it.v}.mp4`;
+    v.muted = false; v.controls = true; v.loop = !reelMode;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }
   else { v.pause(); v.hidden = true; im.hidden = false; im.src = it.i; im.alt = it.cap; }
   $("#lb-c").textContent = `${String(gi + 1).padStart(2, "0")}/${String(gal.length).padStart(2, "0")} · ${it.cap}`;
   const many = gal.length > 1; $("#lb-prev").hidden = $("#lb-next").hidden = !many;
 }
-function openLb(items, idx) { gal = items; gi = Math.max(0, idx); lastFocus = document.activeElement; $("#lb").hidden = false; document.body.style.overflow = "hidden"; showLb(); $("#lb-x").focus(); sfx("open"); }
+$("#lb-v").addEventListener("ended", () => { if (reelMode && !$("#lb").hidden) stepLb(1); });
+function openLb(items, idx, reel = false) { reelMode = reel; $("#lb").classList.toggle("reeling", reel); gal = items; gi = Math.max(0, idx); lastFocus = document.activeElement; $("#lb").hidden = false; document.body.style.overflow = "hidden"; showLb(); $("#lb-x").focus(); sfx("open"); }
 const stepLb = d => { gi = (gi + d + gal.length) % gal.length; showLb(); sfx("tick"); };
 const closeLb = () => { $("#lb").hidden = true; $("#lb-v").pause(); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); };
 $("#films").addEventListener("click", e => {
@@ -1066,7 +1233,7 @@ addEventListener("keydown", e => {
     drag = null; reel.classList.remove("drag");
     if (e.type === "pointerup" && moved < 6) { // клік без перетягування — відкрити фільм
       const el = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.tagName === "VIDEO" && n.dataset.r);
-      if (el) { const items = FILMS.map(f => ({ v: f[0], cap: `${t("cap")[f[2]]} · ${f[1] === "w" ? "16:9" : "9:16"} · ${f[3]}` })); openLb(items, items.findIndex(x => x.v === el.dataset.r)); }
+      if (el) { const items = FILMS.map(f => ({ v: f[0], cap: capOf(f) })); openLb(items, items.findIndex(x => x.v === el.dataset.r)); }
     }
   };
   reel.addEventListener("pointerup", end); reel.addEventListener("pointercancel", end);
@@ -1125,9 +1292,34 @@ function placePh() {
 $$(".tabs").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest("[data-shot]"); if (!b) return;
   g.querySelectorAll(".btn").forEach(x => x.setAttribute("aria-pressed", x === b));
-  const imgs = $(`#shot-${b.dataset.shot}`).querySelectorAll("img");
-  imgs[1].classList.toggle("off", b.dataset.i === "0");
+  $(`#shot-${b.dataset.shot}`).querySelectorAll("img").forEach((im, k) => im.classList.toggle("off", k !== +b.dataset.i));
+  sfx("tick");
 }));
+
+/* ---------- QQ: демо голосового асистента ---------- */
+let qqBusy = false;
+function renderQQ() {
+  $("#qq-cmds").innerHTML = t("qqScen").map((c, i) => `<button class="chip" type="button" id="qq-c-${c.k}" data-q="${i}">${c.you}</button>`).join("");
+  $("#qq-pipe").innerHTML = t("qqPipe").map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("") + `<li class="qq-note">${t("qqNote")}</li>`;
+}
+const typeInto = async (el, text, ms = 28) => { el.textContent = ""; for (const ch of text) { el.textContent += ch; if (!reduce) await new Promise(r => setTimeout(r, ms)); } };
+$("#qq-cmds").addEventListener("click", async e => {
+  const b = e.target.closest("[data-q]"); if (!b || qqBusy) return;
+  qqBusy = true; const c = t("qqScen")[+b.dataset.q], orb = $("#qq-orb"), tool = $("#qq-tool");
+  $$("#qq-cmds .chip").forEach(x => x.classList.toggle("on", x === b));
+  $("#qq-ans").textContent = ""; tool.hidden = true; orb.className = "qq-orb listen"; sfx("open");
+  await typeInto($("#qq-you"), c.you, 45);
+  orb.className = "qq-orb think"; await new Promise(r => setTimeout(r, reduce ? 0 : 700));
+  if (c.tool) { tool.innerHTML = `<span>›</span> ${c.tool}`; tool.hidden = false; sfx("tick"); await new Promise(r => setTimeout(r, reduce ? 0 : 450)); }
+  orb.className = "qq-orb speak";
+  await typeInto($("#qq-ans"), c.ans);
+  if (c.btn) $("#qq-ans").insertAdjacentHTML("beforeend", `<span class="qq-btns">${c.btn.map((x, i) => `<button class="btn${i ? "" : " solid"}" type="button">${x}</button>`).join("")}</span>`);
+  await new Promise(r => setTimeout(r, reduce ? 0 : 900)); orb.className = "qq-orb"; qqBusy = false;
+});
+$("#qq-ans").addEventListener("click", e => { if (e.target.closest(".qq-btns button")) { e.target.closest(".qq-btns").innerHTML = `<em class="ok">✓</em>`; sfx("ok"); } });
+
+/* картки дисциплін у шапці: одразу відкрити потрібну категорію */
+$$("[data-jump]").forEach(a => a.addEventListener("click", () => { filter = a.dataset.jump; expanded = false; renderFilms(); }));
 $$("[data-tilt]").forEach(el => {
   if (reduce) return;
   el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 6 + "deg"); el.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 6 + "deg"); });
@@ -1329,7 +1521,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   $$("[data-t]").forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  renderFilms(); renderCmds(); renderLayers(); renderModes(); renderPipe(); renderTrainer();
+  renderFilms(); renderCmds(); renderLayers(); renderModes(); renderPipe(); renderTrainer(); renderQQ();
   if (!term.length) idleTerm(); else { term.length = 0; [...built].forEach(i => log(t("logs")[i])); }
   rulerMarks(); placePh();
   const em = $(".hero h1 em"); if (em) { em.classList.add("glitch"); em.dataset.text = em.textContent; }
